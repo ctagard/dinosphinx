@@ -1,7 +1,7 @@
 [project]
 name = "dinosphinx"
 version = "0.1.0"
-description = "Convert Sphinx API documentation to Docusaurus format"
+description = "Convert Sphinx API documentation to Docusaurus format with HTML parsing and dual docstring support"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
@@ -10,7 +10,7 @@ authors = [
 maintainers = [
     {name = "Your Name", email = "your.email@example.com"},
 ]
-keywords = ["sphinx", "docusaurus", "documentation", "api", "python"]
+keywords = ["sphinx", "docusaurus", "documentation", "api", "python", "numpydoc", "google-style"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -38,6 +38,7 @@ Homepage = "https://github.com/yourusername/dinosphinx"
 Documentation = "https://github.com/yourusername/dinosphinx#readme"
 Repository = "https://github.com/yourusername/dinosphinx.git"
 "Bug Tracker" = "https://github.com/yourusername/dinosphinx/issues"
+Changelog = "https://github.com/yourusername/dinosphinx/releases"
 
 [project.scripts]
 dinosphinx = "dinosphinx.cli:main"

@@ -1,0 +1,64 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (e.g., 0.1.0)'
+        required: false
+        type: string
+      tag:
+        description: 'npm dist-tag (e.g., latest, beta, alpha)'
+        required: false
+        default: 'latest'
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # Required for npm provenance
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        working-directory: docusaurus-plugin
+        run: npm ci
+
+      - name: Update version if specified
+        if: github.event.inputs.version
+        working-directory: docusaurus-plugin
+        run: |
+          npm version ${{ github.event.inputs.version }} --no-git-tag-version
+
+      - name: Run linting
+        working-directory: docusaurus-plugin
+        run: npm run lint
+
+      - name: Run formatting check
+        working-directory: docusaurus-plugin
+        run: npm run format:check
+
+      - name: Publish to npm (release)
+        if: github.event_name == 'release'
+        working-directory: docusaurus-plugin
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish to npm (manual)
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: docusaurus-plugin
+        run: npm publish --provenance --access public --tag ${{ github.event.inputs.tag || 'latest' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
