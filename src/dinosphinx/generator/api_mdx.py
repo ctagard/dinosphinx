@@ -18,7 +18,7 @@ class ApiMdxGenerator:
         self,
         output_dir: Path,
         json_import_path: str = "@site/static/api-data/api.json",
-        api_subdir: str = "api"
+        api_subdir: str = "api",
     ):
         """
         Initialize the generator.
@@ -69,8 +69,8 @@ class ApiMdxGenerator:
             return ""
 
         # Find the shortest title (likely the root package)
-        shortest = min(bundle.pages, key=lambda p: len(p.title.split('.')))
-        return shortest.title.split('.')[0]
+        shortest = min(bundle.pages, key=lambda p: len(p.title.split(".")))
+        return shortest.title.split(".")[0]
 
     def _identify_packages(self, bundle: ApiBundle) -> Set[str]:
         """
@@ -90,18 +90,13 @@ class ApiMdxGenerator:
         for title in titles:
             # Check if any other title has this as a prefix
             for other_title in titles:
-                if other_title != title and other_title.startswith(title + '.'):
+                if other_title != title and other_title.startswith(title + "."):
                     packages.add(title)
                     break
 
         return packages
 
-    def _get_mdx_path(
-        self,
-        page_title: str,
-        root_package: str,
-        package_titles: Set[str]
-    ) -> Path:
+    def _get_mdx_path(self, page_title: str, root_package: str, package_titles: Set[str]) -> Path:
         """
         Convert a page title to an MDX file path.
 
@@ -119,10 +114,10 @@ class ApiMdxGenerator:
             return self.output_dir / self.api_subdir / "index.mdx"
 
         # Strip root package and leading dot
-        relative_path = page_title[len(root_package) + 1:]
+        relative_path = page_title[len(root_package) + 1 :]
 
         # Split into parts
-        parts = relative_path.split('.')
+        parts = relative_path.split(".")
 
         # Determine filename
         if page_title in package_titles:
@@ -166,7 +161,7 @@ import apiData from '{self.json_import_path}';
 <ModulePage bundle={{{{pages: [apiData.pages.find(p => p.title === '{page_title}')]}}}} />
 """
 
-        with open(mdx_path, 'w', encoding='utf-8') as f:
+        with open(mdx_path, "w", encoding="utf-8") as f:
             f.write(content)
 
     def _generate_titles(self, page_title: str) -> tuple[str, str]:
@@ -179,7 +174,7 @@ import apiData from '{self.json_import_path}';
         Returns:
             Tuple of (title, sidebar_label)
         """
-        parts = page_title.split('.')
+        parts = page_title.split(".")
 
         # Last part for sidebar label
         label = parts[-1]

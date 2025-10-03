@@ -14,7 +14,7 @@ from .models import (
     SphinxParameter,
     SphinxAttribute,
     SphinxReturn,
-    APIData
+    APIData,
 )
 from .html_parser import NumpyDocParser
 
@@ -31,8 +31,8 @@ class SphinxJSONParser:
         """
         self.source_dir = Path(source_dir)
         self.config = config or {}
-        self.exclude_patterns = self.config.get('exclude', [])
-        self.include_private = self.config.get('transform', {}).get('include_private', False)
+        self.exclude_patterns = self.config.get("exclude", [])
+        self.include_private = self.config.get("transform", {}).get("include_private", False)
         self.api_data = APIData()
 
     def parse(self) -> APIData:
@@ -42,8 +42,8 @@ class SphinxJSONParser:
             APIData object containing all parsed documentation
         """
         # Find all JSON files (both .json and .fjson from Sphinx)
-        json_files = list(self.source_dir.rglob('*.json'))
-        json_files.extend(self.source_dir.rglob('*.fjson'))
+        json_files = list(self.source_dir.rglob("*.json"))
+        json_files.extend(self.source_dir.rglob("*.fjson"))
 
         # Filter excluded files
         json_files = self._filter_files(json_files)
@@ -83,6 +83,7 @@ class SphinxJSONParser:
             True if path should be excluded
         """
         import fnmatch
+
         for pattern in self.exclude_patterns:
             if fnmatch.fnmatch(path, pattern):
                 return True
@@ -94,14 +95,14 @@ class SphinxJSONParser:
         Args:
             file_path: Path to JSON file to parse
         """
-        with open(file_path, 'r', encoding='utf-8') as f:
+        with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
         # Determine the type of documentation
-        if 'current_page_name' in data:
+        if "current_page_name" in data:
             # This is a Sphinx page/module documentation
             self._parse_sphinx_page(data, file_path)
-        elif 'body' in data:
+        elif "body" in data:
             # This might be a generated API doc
             self._parse_api_doc(data, file_path)
 
@@ -112,30 +113,30 @@ class SphinxJSONParser:
             data: JSON data from Sphinx
             file_path: Path to the source file
         """
-        page_name = data.get('current_page_name', '')
+        page_name = data.get("current_page_name", "")
 
         # Look for module information
-        if 'module' in data:
-            module = self._extract_module(data['module'], page_name)
+        if "module" in data:
+            module = self._extract_module(data["module"], page_name)
             if module:
                 self.api_data.modules.append(module)
 
         # Look for class definitions
-        if 'classes' in data:
-            for class_data in data['classes']:
+        if "classes" in data:
+            for class_data in data["classes"]:
                 cls = self._extract_class(class_data)
                 if cls:
                     self.api_data.orphan_classes.append(cls)
 
         # Look for function definitions
-        if 'functions' in data:
-            for func_data in data['functions']:
+        if "functions" in data:
+            for func_data in data["functions"]:
                 func = self._extract_function(func_data)
                 if func:
                     self.api_data.orphan_functions.append(func)
 
         # Also parse HTML body if it exists (numpydoc format)
-        if 'body' in data:
+        if "body" in data:
             self._parse_api_doc(data, file_path)
 
     def _parse_api_doc(self, data: Dict[str, Any], file_path: Path):
@@ -146,30 +147,30 @@ class SphinxJSONParser:
             file_path: Path to the source file
         """
         # Extract from HTML body
-        body = data.get('body', '')
+        body = data.get("body", "")
         if not body:
             return
 
-        soup = BeautifulSoup(body, 'html.parser')
+        soup = BeautifulSoup(body, "html.parser")
 
         # Find all class/function definitions in the HTML
         # Look for dl elements with class "py class", "py function", etc.
-        for dl in soup.find_all('dl'):
-            classes = dl.get('class', [])
+        for dl in soup.find_all("dl"):
+            classes = dl.get("class", [])
 
-            if 'py' in classes and 'class' in classes:
+            if "py" in classes and "class" in classes:
                 # This is a class definition
                 cls = self._extract_class_from_html(dl)
                 if cls:
                     self.api_data.orphan_classes.append(cls)
 
-            elif 'py' in classes and 'function' in classes:
+            elif "py" in classes and "function" in classes:
                 # This is a function definition
                 func = self._extract_function_from_html(dl)
                 if func:
                     self.api_data.orphan_functions.append(func)
 
-            elif 'py' in classes and 'method' in classes:
+            elif "py" in classes and "method" in classes:
                 # Standalone method (unusual but possible)
                 pass
 
@@ -183,31 +184,31 @@ class SphinxJSONParser:
         Returns:
             SphinxModule object or None
         """
-        if not self.include_private and name.startswith('_'):
+        if not self.include_private and name.startswith("_"):
             return None
 
         module = SphinxModule(
-            name=name.split('.')[-1],
+            name=name.split(".")[-1],
             qualified_name=name,
-            docstring=module_data.get('docstring', ''),
-            source_file=module_data.get('source_file'),
-            is_package=module_data.get('is_package', False)
+            docstring=module_data.get("docstring", ""),
+            source_file=module_data.get("source_file"),
+            is_package=module_data.get("is_package", False),
         )
 
         # Extract functions
-        for func_data in module_data.get('functions', []):
+        for func_data in module_data.get("functions", []):
             func = self._extract_function(func_data)
             if func:
                 module.functions.append(func)
 
         # Extract classes
-        for class_data in module_data.get('classes', []):
+        for class_data in module_data.get("classes", []):
             cls = self._extract_class(class_data)
             if cls:
                 module.classes.append(cls)
 
         # Extract attributes
-        for attr_data in module_data.get('attributes', []):
+        for attr_data in module_data.get("attributes", []):
             attr = self._extract_attribute(attr_data)
             if attr:
                 module.attributes.append(attr)
@@ -223,34 +224,34 @@ class SphinxJSONParser:
         Returns:
             SphinxClass object or None
         """
-        name = class_data.get('name', '')
+        name = class_data.get("name", "")
         if not name:
             return None
 
-        if not self.include_private and name.startswith('_'):
+        if not self.include_private and name.startswith("_"):
             return None
 
         cls = SphinxClass(
             name=name,
-            qualified_name=class_data.get('qualified_name', name),
-            bases=class_data.get('bases', []),
-            docstring=class_data.get('docstring', ''),
-            is_exception=class_data.get('is_exception', False),
-            is_abstract=class_data.get('is_abstract', False),
-            source_file=class_data.get('source_file'),
-            source_line=class_data.get('source_line'),
-            decorators=class_data.get('decorators', []),
-            metaclass=class_data.get('metaclass')
+            qualified_name=class_data.get("qualified_name", name),
+            bases=class_data.get("bases", []),
+            docstring=class_data.get("docstring", ""),
+            is_exception=class_data.get("is_exception", False),
+            is_abstract=class_data.get("is_abstract", False),
+            source_file=class_data.get("source_file"),
+            source_line=class_data.get("source_line"),
+            decorators=class_data.get("decorators", []),
+            metaclass=class_data.get("metaclass"),
         )
 
         # Extract methods
-        for method_data in class_data.get('methods', []):
+        for method_data in class_data.get("methods", []):
             method = self._extract_method(method_data)
             if method:
                 cls.methods.append(method)
 
         # Extract attributes
-        for attr_data in class_data.get('attributes', []):
+        for attr_data in class_data.get("attributes", []):
             attr = self._extract_attribute(attr_data)
             if attr:
                 cls.attributes.append(attr)
@@ -266,33 +267,33 @@ class SphinxJSONParser:
         Returns:
             SphinxFunction object or None
         """
-        name = func_data.get('name', '')
+        name = func_data.get("name", "")
         if not name:
             return None
 
-        if not self.include_private and name.startswith('_'):
+        if not self.include_private and name.startswith("_"):
             return None
 
         func = SphinxFunction(
             name=name,
-            qualified_name=func_data.get('qualified_name', name),
-            signature=func_data.get('signature'),
-            docstring=func_data.get('docstring', ''),
-            decorators=func_data.get('decorators', []),
-            source_file=func_data.get('source_file'),
-            source_line=func_data.get('source_line'),
-            is_async=func_data.get('is_async', False)
+            qualified_name=func_data.get("qualified_name", name),
+            signature=func_data.get("signature"),
+            docstring=func_data.get("docstring", ""),
+            decorators=func_data.get("decorators", []),
+            source_file=func_data.get("source_file"),
+            source_line=func_data.get("source_line"),
+            is_async=func_data.get("is_async", False),
         )
 
         # Extract parameters
-        for param_data in func_data.get('parameters', []):
+        for param_data in func_data.get("parameters", []):
             param = self._extract_parameter(param_data)
             if param:
                 func.parameters.append(param)
 
         # Extract return info
-        if 'returns' in func_data:
-            func.returns = self._extract_return(func_data['returns'])
+        if "returns" in func_data:
+            func.returns = self._extract_return(func_data["returns"])
 
         return func
 
@@ -305,41 +306,43 @@ class SphinxJSONParser:
         Returns:
             SphinxMethod object or None
         """
-        name = method_data.get('name', '')
+        name = method_data.get("name", "")
         if not name:
             return None
 
         # Check for special methods
-        if not self.include_private and name.startswith('_') and not name.startswith('__'):
+        if not self.include_private and name.startswith("_") and not name.startswith("__"):
             return None
 
         method = SphinxMethod(
             name=name,
-            signature=method_data.get('signature'),
-            docstring=method_data.get('docstring', ''),
-            is_static=method_data.get('is_static', False),
-            is_classmethod=method_data.get('is_classmethod', False),
-            is_property=method_data.get('is_property', False),
-            is_abstract=method_data.get('is_abstract', False),
-            decorators=method_data.get('decorators', []),
-            source_file=method_data.get('source_file'),
-            source_line=method_data.get('source_line'),
-            inherited=method_data.get('inherited', False)
+            signature=method_data.get("signature"),
+            docstring=method_data.get("docstring", ""),
+            is_static=method_data.get("is_static", False),
+            is_classmethod=method_data.get("is_classmethod", False),
+            is_property=method_data.get("is_property", False),
+            is_abstract=method_data.get("is_abstract", False),
+            decorators=method_data.get("decorators", []),
+            source_file=method_data.get("source_file"),
+            source_line=method_data.get("source_line"),
+            inherited=method_data.get("inherited", False),
         )
 
         # Extract parameters
-        for param_data in method_data.get('parameters', []):
+        for param_data in method_data.get("parameters", []):
             param = self._extract_parameter(param_data)
             if param:
                 method.parameters.append(param)
 
         # Extract return info
-        if 'returns' in method_data:
-            method.returns = self._extract_return(method_data['returns'])
+        if "returns" in method_data:
+            method.returns = self._extract_return(method_data["returns"])
 
         return method
 
-    def _extract_parameter(self, param_data: Union[Dict[str, Any], str]) -> Optional[SphinxParameter]:
+    def _extract_parameter(
+        self, param_data: Union[Dict[str, Any], str]
+    ) -> Optional[SphinxParameter]:
         """Extract parameter information.
 
         Args:
@@ -353,11 +356,11 @@ class SphinxJSONParser:
             return SphinxParameter(name=param_data)
 
         return SphinxParameter(
-            name=param_data.get('name', ''),
-            type=param_data.get('type'),
-            description=param_data.get('description'),
-            default=param_data.get('default'),
-            optional=param_data.get('optional', False)
+            name=param_data.get("name", ""),
+            type=param_data.get("type"),
+            description=param_data.get("description"),
+            default=param_data.get("default"),
+            optional=param_data.get("optional", False),
         )
 
     def _extract_attribute(self, attr_data: Dict[str, Any]) -> Optional[SphinxAttribute]:
@@ -369,19 +372,19 @@ class SphinxJSONParser:
         Returns:
             SphinxAttribute object or None
         """
-        name = attr_data.get('name', '')
+        name = attr_data.get("name", "")
         if not name:
             return None
 
-        if not self.include_private and name.startswith('_'):
+        if not self.include_private and name.startswith("_"):
             return None
 
         return SphinxAttribute(
             name=name,
-            type=attr_data.get('type'),
-            description=attr_data.get('description'),
-            value=attr_data.get('value'),
-            inherited=attr_data.get('inherited', False)
+            type=attr_data.get("type"),
+            description=attr_data.get("description"),
+            value=attr_data.get("value"),
+            inherited=attr_data.get("inherited", False),
         )
 
     def _extract_return(self, return_data: Dict[str, Any]) -> SphinxReturn:
@@ -394,8 +397,7 @@ class SphinxJSONParser:
             SphinxReturn object
         """
         return SphinxReturn(
-            type=return_data.get('type'),
-            description=return_data.get('description')
+            type=return_data.get("type"), description=return_data.get("description")
         )
 
     def _parse_toc_structure(self, toc_data: Any):
@@ -417,53 +419,51 @@ class SphinxJSONParser:
             SphinxClass object or None
         """
         # Find the dt with class signature
-        dt = dl_element.find('dt')
+        dt = dl_element.find("dt")
         if not dt:
             return None
 
         # Extract class name from id or sig-name
         class_name = None
-        sig_name = dt.find('span', class_='sig-name')
+        sig_name = dt.find("span", class_="sig-name")
         if sig_name:
             class_name = sig_name.get_text(strip=True)
-        elif dt.get('id'):
+        elif dt.get("id"):
             # Extract from id like "sample_library.core.DataProcessor"
-            class_name = dt.get('id').split('.')[-1]
+            class_name = dt.get("id").split(".")[-1]
 
-        if not class_name or (not self.include_private and class_name.startswith('_')):
+        if not class_name or (not self.include_private and class_name.startswith("_")):
             return None
 
         # Extract qualified name
-        qualified_name = dt.get('id', class_name)
+        qualified_name = dt.get("id", class_name)
 
         # Extract base classes
         bases = []
-        sig_base = dt.find('span', class_='sig-paren')
+        sig_base = dt.find("span", class_="sig-paren")
         if sig_base:
             # Find bases between parentheses
             base_text = dt.get_text()
             import re
-            base_match = re.search(r'\((.*?)\)', base_text)
+
+            base_match = re.search(r"\((.*?)\)", base_text)
             if base_match:
-                bases = [b.strip() for b in base_match.group(1).split(',') if b.strip()]
+                bases = [b.strip() for b in base_match.group(1).split(",") if b.strip()]
 
         # Find the dd with description
-        dd = dl_element.find('dd')
+        dd = dl_element.find("dd")
         if not dd:
             return None
 
         # Extract docstring (first paragraph)
-        docstring = ''
-        first_p = dd.find('p')
+        docstring = ""
+        first_p = dd.find("p")
         if first_p:
             docstring = first_p.get_text(strip=True)
 
         # Create class object
         cls = SphinxClass(
-            name=class_name,
-            qualified_name=qualified_name,
-            bases=bases,
-            docstring=docstring
+            name=class_name, qualified_name=qualified_name, bases=bases, docstring=docstring
         )
 
         # Parse numpydoc sections from the HTML
@@ -473,9 +473,9 @@ class SphinxJSONParser:
         params = NumpyDocParser.extract_parameters(dd_html)
         if params:
             # Add to __init__ method if it exists or create one
-            init_method = next((m for m in cls.methods if m.name == '__init__'), None)
+            init_method = next((m for m in cls.methods if m.name == "__init__"), None)
             if not init_method:
-                init_method = SphinxMethod(name='__init__', parameters=params)
+                init_method = SphinxMethod(name="__init__", parameters=params)
                 cls.methods.append(init_method)
             else:
                 init_method.parameters = params
@@ -488,8 +488,8 @@ class SphinxJSONParser:
         method_summaries = NumpyDocParser.extract_method_summaries(dd_html)
 
         # Find all methods in nested dl elements
-        for method_dl in dd.find_all('dl', class_='py'):
-            if 'method' in method_dl.get('class', []):
+        for method_dl in dd.find_all("dl", class_="py"):
+            if "method" in method_dl.get("class", []):
                 method = self._extract_method_from_html(method_dl)
                 if method:
                     # Add summary from method table if available
@@ -498,15 +498,15 @@ class SphinxJSONParser:
                     cls.methods.append(method)
 
         # Extract Notes, Examples, See Also sections
-        notes = NumpyDocParser.extract_section(dd_html, 'Notes')
+        notes = NumpyDocParser.extract_section(dd_html, "Notes")
         if notes:
             cls.notes, cls.notes_html = notes
 
-        examples = NumpyDocParser.extract_section(dd_html, 'Examples')
+        examples = NumpyDocParser.extract_section(dd_html, "Examples")
         if examples:
             cls.examples, cls.examples_html = examples
 
-        see_also = NumpyDocParser.extract_section(dd_html, 'See Also')
+        see_also = NumpyDocParser.extract_section(dd_html, "See Also")
         if see_also:
             cls.see_also, cls.see_also_html = see_also
 
@@ -522,38 +522,34 @@ class SphinxJSONParser:
             SphinxFunction object or None
         """
         # Similar to class extraction but for functions
-        dt = dl_element.find('dt')
+        dt = dl_element.find("dt")
         if not dt:
             return None
 
         # Extract function name
         func_name = None
-        sig_name = dt.find('span', class_='sig-name')
+        sig_name = dt.find("span", class_="sig-name")
         if sig_name:
             func_name = sig_name.get_text(strip=True)
-        elif dt.get('id'):
-            func_name = dt.get('id').split('.')[-1]
+        elif dt.get("id"):
+            func_name = dt.get("id").split(".")[-1]
 
-        if not func_name or (not self.include_private and func_name.startswith('_')):
+        if not func_name or (not self.include_private and func_name.startswith("_")):
             return None
 
-        qualified_name = dt.get('id', func_name)
+        qualified_name = dt.get("id", func_name)
 
         # Find dd with description
-        dd = dl_element.find('dd')
+        dd = dl_element.find("dd")
         if not dd:
             return None
 
-        docstring = ''
-        first_p = dd.find('p')
+        docstring = ""
+        first_p = dd.find("p")
         if first_p:
             docstring = first_p.get_text(strip=True)
 
-        func = SphinxFunction(
-            name=func_name,
-            qualified_name=qualified_name,
-            docstring=docstring
-        )
+        func = SphinxFunction(name=func_name, qualified_name=qualified_name, docstring=docstring)
 
         # Parse numpydoc sections
         dd_html = str(dd)
@@ -563,15 +559,15 @@ class SphinxJSONParser:
         func.parameters = params
 
         # Extract Notes, Examples, See Also
-        notes = NumpyDocParser.extract_section(dd_html, 'Notes')
+        notes = NumpyDocParser.extract_section(dd_html, "Notes")
         if notes:
             func.notes, func.notes_html = notes
 
-        examples = NumpyDocParser.extract_section(dd_html, 'Examples')
+        examples = NumpyDocParser.extract_section(dd_html, "Examples")
         if examples:
             func.examples, func.examples_html = examples
 
-        see_also = NumpyDocParser.extract_section(dd_html, 'See Also')
+        see_also = NumpyDocParser.extract_section(dd_html, "See Also")
         if see_also:
             func.see_also, func.see_also_html = see_also
 
@@ -586,35 +582,34 @@ class SphinxJSONParser:
         Returns:
             SphinxMethod object or None
         """
-        dt = dl_element.find('dt')
+        dt = dl_element.find("dt")
         if not dt:
             return None
 
         # Extract method name
         method_name = None
-        sig_name = dt.find('span', class_='sig-name')
+        sig_name = dt.find("span", class_="sig-name")
         if sig_name:
             method_name = sig_name.get_text(strip=True)
-        elif dt.get('id'):
-            method_name = dt.get('id').split('.')[-1]
+        elif dt.get("id"):
+            method_name = dt.get("id").split(".")[-1]
 
-        if not method_name or (not self.include_private and method_name.startswith('_') and method_name != '__init__'):
+        if not method_name or (
+            not self.include_private and method_name.startswith("_") and method_name != "__init__"
+        ):
             return None
 
         # Find dd with description
-        dd = dl_element.find('dd')
+        dd = dl_element.find("dd")
         if not dd:
             return None
 
-        docstring = ''
-        first_p = dd.find('p')
+        docstring = ""
+        first_p = dd.find("p")
         if first_p:
             docstring = first_p.get_text(strip=True)
 
-        method = SphinxMethod(
-            name=method_name,
-            docstring=docstring
-        )
+        method = SphinxMethod(name=method_name, docstring=docstring)
 
         # Parse numpydoc sections
         dd_html = str(dd)

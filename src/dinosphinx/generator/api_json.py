@@ -34,7 +34,7 @@ class ApiJsonGenerator:
         self.output_dir.mkdir(parents=True, exist_ok=True)
         output_path = self.output_dir / filename
 
-        with open(output_path, 'w', encoding='utf-8') as f:
+        with open(output_path, "w", encoding="utf-8") as f:
             json.dump(bundle.to_json_dict(), f, indent=2, ensure_ascii=False)
 
     def generate_per_page(self, bundle: ApiBundle):
@@ -48,15 +48,12 @@ class ApiJsonGenerator:
 
         for page in bundle.pages:
             # Create filename from page title
-            filename = self._sanitize_filename(page.title) + '.json'
+            filename = self._sanitize_filename(page.title) + ".json"
             output_path = self.output_dir / filename
 
-            with open(output_path, 'w', encoding='utf-8') as f:
+            with open(output_path, "w", encoding="utf-8") as f:
                 json.dump(
-                    page.model_dump(exclude_none=True, mode='json'),
-                    f,
-                    indent=2,
-                    ensure_ascii=False
+                    page.model_dump(exclude_none=True, mode="json"), f, indent=2, ensure_ascii=False
                 )
 
     def _sanitize_filename(self, title: str) -> str:
@@ -70,7 +67,7 @@ class ApiJsonGenerator:
             Sanitized filename (without extension)
         """
         # Replace special characters with underscores
-        safe = title.replace(' ', '_').replace('.', '_')
+        safe = title.replace(" ", "_").replace(".", "_")
         # Remove any other special characters
-        safe = ''.join(c for c in safe if c.isalnum() or c == '_')
+        safe = "".join(c for c in safe if c.isalnum() or c == "_")
         return safe.lower()

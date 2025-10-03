@@ -11,7 +11,7 @@ from dinosphinx.parser.models import (
     SphinxMethod,
     SphinxParameter,
     SphinxAttribute,
-    SphinxReturn
+    SphinxReturn,
 )
 
 
@@ -22,14 +22,8 @@ class TestDocusaurusTransformer:
     def transformer(self):
         """Create a transformer instance."""
         config = {
-            "theme": {
-                "group_by": "module",
-                "show_source": True
-            },
-            "transform": {
-                "flatten_modules": False,
-                "include_inherited": True
-            }
+            "theme": {"group_by": "module", "show_source": True},
+            "transform": {"flatten_modules": False, "include_inherited": True},
         }
         return DocusaurusTransformer(config)
 
@@ -40,9 +34,7 @@ class TestDocusaurusTransformer:
 
         # Create a module with class and functions
         module = SphinxModule(
-            name="sample",
-            qualified_name="sample",
-            docstring="Sample module for testing."
+            name="sample", qualified_name="sample", docstring="Sample module for testing."
         )
 
         # Add a class
@@ -50,7 +42,7 @@ class TestDocusaurusTransformer:
             name="SampleClass",
             qualified_name="sample.SampleClass",
             docstring="A sample class.",
-            bases=["BaseClass", "Mixin"]
+            bases=["BaseClass", "Mixin"],
         )
 
         # Add methods to class
@@ -58,16 +50,12 @@ class TestDocusaurusTransformer:
             name="method",
             signature="(self, arg: str)",
             docstring="A sample method.",
-            is_static=False
+            is_static=False,
         )
         cls.methods.append(method)
 
         # Add attributes to class
-        attr = SphinxAttribute(
-            name="class_attr",
-            type="str",
-            description="A class attribute"
-        )
+        attr = SphinxAttribute(name="class_attr", type="str", description="A class attribute")
         cls.attributes.append(attr)
 
         module.classes.append(cls)
@@ -78,28 +66,16 @@ class TestDocusaurusTransformer:
             qualified_name="sample.sample_function",
             signature="(param1: str, param2: int = 0)",
             docstring="A sample function.",
-            is_async=False
+            is_async=False,
         )
 
         # Add parameters to function
-        param1 = SphinxParameter(
-            name="param1",
-            type="str",
-            description="First parameter"
-        )
-        param2 = SphinxParameter(
-            name="param2",
-            type="int",
-            default="0",
-            optional=True
-        )
+        param1 = SphinxParameter(name="param1", type="str", description="First parameter")
+        param2 = SphinxParameter(name="param2", type="int", default="0", optional=True)
         func.parameters = [param1, param2]
 
         # Add return info
-        func.returns = SphinxReturn(
-            type="bool",
-            description="Success status"
-        )
+        func.returns = SphinxReturn(type="bool", description="Success status")
 
         module.functions.append(func)
         api_data.modules.append(module)
@@ -108,10 +84,7 @@ class TestDocusaurusTransformer:
 
     def test_init(self):
         """Test transformer initialization."""
-        config = {
-            "theme": {"group_by": "class"},
-            "transform": {"flatten_modules": True}
-        }
+        config = {"theme": {"group_by": "class"}, "transform": {"flatten_modules": True}}
         transformer = DocusaurusTransformer(config)
 
         assert transformer.group_by == "class"
@@ -214,7 +187,7 @@ class TestDocusaurusTransformer:
             name="MyClass",
             qualified_name="module.MyClass",
             bases=["BaseClass", "Mixin"],
-            decorators=["dataclass", "final"]
+            decorators=["dataclass", "final"],
         )
 
         signature = transformer._format_class_signature(cls)
@@ -230,7 +203,7 @@ class TestDocusaurusTransformer:
             name="my_func",
             qualified_name="module.my_func",
             signature="(arg1: str, arg2: int = 0)",
-            decorators=["lru_cache"]
+            decorators=["lru_cache"],
         )
 
         signature = transformer._format_function_signature(func)
@@ -242,10 +215,7 @@ class TestDocusaurusTransformer:
     def test_format_parameter(self, transformer):
         """Test parameter formatting."""
         param = SphinxParameter(
-            name="param",
-            type="str",
-            description="A parameter",
-            default="'default'"
+            name="param", type="str", description="A parameter", default="'default'"
         )
 
         formatted = transformer._format_parameter(param)
@@ -257,11 +227,7 @@ class TestDocusaurusTransformer:
 
     def test_format_inheritance(self, transformer):
         """Test inheritance tree formatting."""
-        cls = SphinxClass(
-            name="Child",
-            qualified_name="module.Child",
-            bases=["Parent1", "Parent2"]
-        )
+        cls = SphinxClass(name="Child", qualified_name="module.Child", bases=["Parent1", "Parent2"])
 
         inheritance = transformer._format_inheritance(cls)
 
@@ -275,27 +241,33 @@ class TestDocusaurusTransformer:
         doc_data = DocusaurusData()
 
         # Add various pages
-        doc_data.pages.append(DocusaurusPage(
-            id="module1",
-            title="Module 1",
-            slug="/api/module1",
-            content="Module content",
-            tags=["module", "api"]
-        ))
-        doc_data.pages.append(DocusaurusPage(
-            id="class1",
-            title="Class 1",
-            slug="/api/class1",
-            content="Class content",
-            tags=["class", "api"]
-        ))
-        doc_data.pages.append(DocusaurusPage(
-            id="functions1",
-            title="Functions",
-            slug="/api/functions",
-            content="Functions content",
-            tags=["functions", "api"]
-        ))
+        doc_data.pages.append(
+            DocusaurusPage(
+                id="module1",
+                title="Module 1",
+                slug="/api/module1",
+                content="Module content",
+                tags=["module", "api"],
+            )
+        )
+        doc_data.pages.append(
+            DocusaurusPage(
+                id="class1",
+                title="Class 1",
+                slug="/api/class1",
+                content="Class content",
+                tags=["class", "api"],
+            )
+        )
+        doc_data.pages.append(
+            DocusaurusPage(
+                id="functions1",
+                title="Functions",
+                slug="/api/functions",
+                content="Functions content",
+                tags=["functions", "api"],
+            )
+        )
 
         transformer._build_sidebar(doc_data)
 
@@ -323,23 +295,14 @@ class TestDocusaurusTransformer:
 
     def test_include_inherited_config(self, transformer):
         """Test include_inherited configuration."""
-        cls = SphinxClass(
-            name="Child",
-            qualified_name="module.Child"
-        )
+        cls = SphinxClass(name="Child", qualified_name="module.Child")
 
         # Add inherited method
-        inherited_method = SphinxMethod(
-            name="inherited_method",
-            inherited=True
-        )
+        inherited_method = SphinxMethod(name="inherited_method", inherited=True)
         cls.methods.append(inherited_method)
 
         # Add own method
-        own_method = SphinxMethod(
-            name="own_method",
-            inherited=False
-        )
+        own_method = SphinxMethod(name="own_method", inherited=False)
         cls.methods.append(own_method)
 
         # Test with include_inherited = True

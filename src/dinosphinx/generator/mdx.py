@@ -89,7 +89,7 @@ tags:
         mdx_content = self.template.render(page=page)
 
         # Write to file
-        with open(file_path, 'w', encoding='utf-8') as f:
+        with open(file_path, "w", encoding="utf-8") as f:
             f.write(mdx_content)
 
     def _get_file_path(self, page: DocusaurusPage) -> Path:
@@ -104,19 +104,19 @@ tags:
         # Convert slug to file path
         if page.slug:
             # Remove leading /api/ if present
-            slug = page.slug.lstrip('/').replace('api/', '', 1)
-            parts = slug.split('/')
+            slug = page.slug.lstrip("/").replace("api/", "", 1)
+            parts = slug.split("/")
 
             # Use .mdx extension
-            if parts[-1] != 'index':
-                parts[-1] = f'{parts[-1]}.mdx'
+            if parts[-1] != "index":
+                parts[-1] = f"{parts[-1]}.mdx"
             else:
-                parts[-1] = 'index.mdx'
+                parts[-1] = "index.mdx"
 
             return self.output_dir / Path(*parts)
         else:
             # Fallback to ID-based naming
-            return self.output_dir / f'{page.id}.mdx'
+            return self.output_dir / f"{page.id}.mdx"
 
     def _generate_sidebar(self, sidebar: Dict[str, Any]):
         """Generate sidebar configuration file.
@@ -124,9 +124,9 @@ tags:
         Args:
             sidebar: Sidebar configuration
         """
-        sidebar_path = self.output_dir / 'sidebar.json'
+        sidebar_path = self.output_dir / "sidebar.json"
 
-        with open(sidebar_path, 'w', encoding='utf-8') as f:
+        with open(sidebar_path, "w", encoding="utf-8") as f:
             json.dump(sidebar, f, indent=2)
 
     def _generate_category_metadata(self, category_metadata: Dict[str, Dict[str, Any]]):
@@ -140,24 +140,24 @@ tags:
             category_dir.mkdir(parents=True, exist_ok=True)
 
             # Create _category_.json file
-            category_file = category_dir / '_category_.json'
-            with open(category_file, 'w', encoding='utf-8') as f:
+            category_file = category_dir / "_category_.json"
+            with open(category_file, "w", encoding="utf-8") as f:
                 json.dump(metadata, f, indent=2)
 
     def _generate_plugin_config(self):
         """Generate plugin configuration for Docusaurus."""
         # Create a configuration file for the Docusaurus plugin
         plugin_config = {
-            'api_path': str(self.output_dir),
-            'theme': self.config.get('theme', {}),
-            'features': {
-                'search': True,
-                'copy_code': True,
-                'dark_mode': True,
-                'expandable_sections': True
-            }
+            "api_path": str(self.output_dir),
+            "theme": self.config.get("theme", {}),
+            "features": {
+                "search": True,
+                "copy_code": True,
+                "dark_mode": True,
+                "expandable_sections": True,
+            },
         }
 
-        config_path = self.output_dir / 'dinosphinx.config.json'
-        with open(config_path, 'w', encoding='utf-8') as f:
+        config_path = self.output_dir / "dinosphinx.config.json"
+        with open(config_path, "w", encoding="utf-8") as f:
             json.dump(plugin_config, f, indent=2)

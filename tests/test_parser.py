@@ -11,7 +11,7 @@ from dinosphinx.parser.models import (
     SphinxClass,
     SphinxFunction,
     SphinxParameter,
-    APIData
+    APIData,
 )
 
 
@@ -40,9 +40,9 @@ class TestSphinxJSONParser:
                         "docstring": "A sample function.",
                         "parameters": [
                             {"name": "param1", "type": "str", "description": "First parameter"},
-                            {"name": "param2", "type": "int", "default": "0", "optional": True}
+                            {"name": "param2", "type": "int", "default": "0", "optional": True},
                         ],
-                        "returns": {"type": "bool", "description": "Success status"}
+                        "returns": {"type": "bool", "description": "Success status"},
                     }
                 ],
                 "classes": [
@@ -55,29 +55,23 @@ class TestSphinxJSONParser:
                             {
                                 "name": "__init__",
                                 "signature": "(self)",
-                                "docstring": "Initialize the class."
+                                "docstring": "Initialize the class.",
                             },
                             {
                                 "name": "method",
                                 "signature": "(self, arg: str)",
                                 "is_static": False,
-                                "parameters": [
-                                    {"name": "arg", "type": "str"}
-                                ]
-                            }
+                                "parameters": [{"name": "arg", "type": "str"}],
+                            },
                         ],
                         "attributes": [
-                            {
-                                "name": "attribute",
-                                "type": "str",
-                                "description": "A class attribute"
-                            }
-                        ]
+                            {"name": "attribute", "type": "str", "description": "A class attribute"}
+                        ],
                     }
                 ],
-                "attributes": []
+                "attributes": [],
             },
-            "current_page_name": "sample_module"
+            "current_page_name": "sample_module",
         }
 
     def test_init(self, tmp_path):
@@ -153,7 +147,7 @@ class TestSphinxJSONParser:
             "type": "str",
             "description": "A parameter",
             "default": "'default'",
-            "optional": True
+            "optional": True,
         }
         param2 = parser._extract_parameter(param_data)
         assert param2.name == "param"
@@ -197,14 +191,9 @@ class TestSphinxJSONParser:
     def test_build_cross_references(self, parser):
         """Test building cross-reference index."""
         # Add sample data
-        module = SphinxModule(
-            name="test_module",
-            qualified_name="test_module"
-        )
+        module = SphinxModule(name="test_module", qualified_name="test_module")
         cls = SphinxClass(
-            name="TestClass",
-            qualified_name="test_module.TestClass",
-            bases=["BaseClass"]
+            name="TestClass", qualified_name="test_module.TestClass", bases=["BaseClass"]
         )
         module.classes.append(cls)
         parser.api_data.modules.append(module)
@@ -235,19 +224,22 @@ class TestSphinxJSONParser:
         assert len(api_data.modules) == 1
         assert "SampleClass" in api_data.index
 
-    @pytest.mark.parametrize("json_data,expected_type", [
-        ({"current_page_name": "test", "module": {}}, "sphinx_page"),
-        ({"body": "<html>content</html>"}, "api_doc"),
-        ({}, "unknown")
-    ])
+    @pytest.mark.parametrize(
+        "json_data,expected_type",
+        [
+            ({"current_page_name": "test", "module": {}}, "sphinx_page"),
+            ({"body": "<html>content</html>"}, "api_doc"),
+            ({}, "unknown"),
+        ],
+    )
     def test_json_type_detection(self, parser, tmp_path, json_data, expected_type):
         """Test detection of different JSON file types."""
         json_file = tmp_path / f"{expected_type}.json"
         with open(json_file, "w") as f:
             json.dump(json_data, f)
 
-        with patch.object(parser, '_parse_sphinx_page') as mock_sphinx:
-            with patch.object(parser, '_parse_api_doc') as mock_api:
+        with patch.object(parser, "_parse_sphinx_page") as mock_sphinx:
+            with patch.object(parser, "_parse_api_doc") as mock_api:
                 parser._parse_file(json_file)
 
                 if expected_type == "sphinx_page":

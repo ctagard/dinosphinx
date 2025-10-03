@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 class SphinxParameter(BaseModel):
     """Represents a function/method parameter."""
+
     name: str
     type: Optional[str] = None
     description: Optional[str] = None
@@ -17,6 +18,7 @@ class SphinxParameter(BaseModel):
 
 class SphinxReturn(BaseModel):
     """Represents a function/method return value."""
+
     type: Optional[str] = None
     description: Optional[str] = None
     description_html: Optional[str] = None  # Rich HTML description from numpydoc
@@ -24,6 +26,7 @@ class SphinxReturn(BaseModel):
 
 class SphinxAttribute(BaseModel):
     """Represents a class attribute."""
+
     name: str
     type: Optional[str] = None
     description: Optional[str] = None
@@ -34,6 +37,7 @@ class SphinxAttribute(BaseModel):
 
 class SphinxMethod(BaseModel):
     """Represents a class method."""
+
     name: str
     signature: Optional[str] = None
     parameters: List[SphinxParameter] = Field(default_factory=list)
@@ -52,6 +56,7 @@ class SphinxMethod(BaseModel):
 
 class SphinxFunction(BaseModel):
     """Represents a module-level function."""
+
     name: str
     qualified_name: str
     signature: Optional[str] = None
@@ -73,13 +78,14 @@ class SphinxFunction(BaseModel):
 
 class SphinxClass(BaseModel):
     """Represents a Python class."""
+
     name: str
     qualified_name: str
     bases: List[str] = Field(default_factory=list)
     docstring: Optional[str] = None
     methods: List[SphinxMethod] = Field(default_factory=list)
     attributes: List[SphinxAttribute] = Field(default_factory=list)
-    inner_classes: List['SphinxClass'] = Field(default_factory=list)
+    inner_classes: List["SphinxClass"] = Field(default_factory=list)
     is_exception: bool = False
     is_abstract: bool = False
     source_file: Optional[str] = None
@@ -97,19 +103,21 @@ class SphinxClass(BaseModel):
 
 class SphinxModule(BaseModel):
     """Represents a Python module."""
+
     name: str
     qualified_name: str
     docstring: Optional[str] = None
     functions: List[SphinxFunction] = Field(default_factory=list)
     classes: List[SphinxClass] = Field(default_factory=list)
     attributes: List[SphinxAttribute] = Field(default_factory=list)
-    submodules: List['SphinxModule'] = Field(default_factory=list)
+    submodules: List["SphinxModule"] = Field(default_factory=list)
     source_file: Optional[str] = None
     is_package: bool = False
 
 
 class APIData(BaseModel):
     """Root container for all API documentation data."""
+
     modules: List[SphinxModule] = Field(default_factory=list)
     orphan_classes: List[SphinxClass] = Field(default_factory=list)
     orphan_functions: List[SphinxFunction] = Field(default_factory=list)

@@ -73,7 +73,7 @@ def test_sphinx_json_dir(tmp_path):
 </dd>
 </dl>
 </section>
-"""
+""",
     }
 
     with open(json_dir / "sample.module.fjson", "w") as f:
@@ -186,7 +186,7 @@ def test_transformer_tables_format():
     # Test parameters table
     params = [
         SphinxParameter(name="x", type="int", description="The x value"),
-        SphinxParameter(name="y", type="str", description="The y value", default="test")
+        SphinxParameter(name="y", type="str", description="The y value", default="test"),
     ]
 
     table = transformer._format_parameters_table(params)
@@ -196,9 +196,7 @@ def test_transformer_tables_format():
     assert "**y** = `test`" in table
 
     # Test attributes table
-    attrs = [
-        SphinxAttribute(name="value", type="float", description="A float value")
-    ]
+    attrs = [SphinxAttribute(name="value", type="float", description="A float value")]
 
     table = transformer._format_attributes_table(attrs)
     assert "| Attribute | Type | Description |" in table
@@ -208,7 +206,7 @@ def test_transformer_tables_format():
     # Test methods summary table
     methods = [
         SphinxMethod(name="process", summary="Process the data"),
-        SphinxMethod(name="validate", summary="Validate input")
+        SphinxMethod(name="validate", summary="Validate input"),
     ]
 
     table = transformer._format_methods_summary_table(methods)
@@ -232,7 +230,7 @@ def test_mdx_frontmatter_generation(tmp_path):
             slug="/api/test",
             content="# TestClass\n\nTest content",
             sidebar_label="TestClass",
-            tags=["class", "api"]
+            tags=["class", "api"],
         )
     )
 
@@ -268,22 +266,24 @@ def test_nested_directory_structure(tmp_path):
 
     # Create pages with nested slugs
     docusaurus_data = DocusaurusData()
-    docusaurus_data.pages.extend([
-        DocusaurusPage(
-            id="module-class1",
-            title="Class1",
-            slug="/api/mypackage/module/Class1",
-            content="# Class1",
-            tags=["class"]
-        ),
-        DocusaurusPage(
-            id="module-class2",
-            title="Class2",
-            slug="/api/mypackage/module/Class2",
-            content="# Class2",
-            tags=["class"]
-        )
-    ])
+    docusaurus_data.pages.extend(
+        [
+            DocusaurusPage(
+                id="module-class1",
+                title="Class1",
+                slug="/api/mypackage/module/Class1",
+                content="# Class1",
+                tags=["class"],
+            ),
+            DocusaurusPage(
+                id="module-class2",
+                title="Class2",
+                slug="/api/mypackage/module/Class2",
+                content="# Class2",
+                tags=["class"],
+            ),
+        ]
+    )
 
     # Generate
     generator = MDXGenerator(output_dir)
@@ -308,7 +308,7 @@ def test_sidebar_json_generation(tmp_path):
             title="TestClass",
             slug="/api/test",
             content="# TestClass",
-            tags=["class"]
+            tags=["class"],
         )
     )
     docusaurus_data.sidebar = {"apiSidebar": [{"type": "doc", "id": "test-class"}]}

@@ -16,6 +16,12 @@
     "documentation",
     "sphinx"
   ],
+  "scripts": {
+    "format": "prettier --write \"src/**/*.{js,ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{js,ts,tsx}\"",
+    "lint": "eslint src --ext .js,.ts,.tsx",
+    "lint:fix": "eslint src --ext .js,.ts,.tsx --fix"
+  },
   "peerDependencies": {
     "@docusaurus/core": "^2.0.0 || ^3.0.0",
     "@docusaurus/theme-classic": "^2.0.0 || ^3.0.0",
@@ -23,11 +29,17 @@
     "react-dom": "^17.0.0 || ^18.0.0"
   },
   "dependencies": {
-    "prism-react-renderer": "^2.0.0",
-    "clsx": "^2.0.0"
+    "clsx": "^2.0.0",
+    "prism-react-renderer": "^2.0.0"
   },
   "devDependencies": {
-    "@types/react": "^18.0.0"
+    "@eslint/js": "^9.36.0",
+    "@types/react": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "eslint": "^9.36.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.6.2"
   },
   "engines": {
     "node": ">=16"

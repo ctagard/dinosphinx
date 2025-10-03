@@ -34,7 +34,7 @@ class SphinxApiParser:
         Returns:
             ApiPage containing all API items from the file
         """
-        with open(html_path, 'r', encoding='utf-8') as f:
+        with open(html_path, "r", encoding="utf-8") as f:
             html_content = f.read()
 
         return self.parse_html_string(html_content, title=html_path.stem)
@@ -50,13 +50,13 @@ class SphinxApiParser:
         Returns:
             ApiPage with extracted API items
         """
-        soup = BeautifulSoup(html, 'html.parser')
+        soup = BeautifulSoup(html, "html.parser")
         items: List[ApiItem] = []
 
         # Find all top-level API definitions (dl elements with py class/function/etc)
-        for dl in soup.find_all('dl', class_=re.compile(r'\bpy\b')):
+        for dl in soup.find_all("dl", class_=re.compile(r"\bpy\b")):
             # Check if this is a top-level definition (not nested inside another dl.py)
-            if not dl.find_parent('dl', class_=re.compile(r'\bpy\b')):
+            if not dl.find_parent("dl", class_=re.compile(r"\bpy\b")):
                 item = self._parse_dl_element(dl)
                 if item:
                     items.append(item)
@@ -78,7 +78,7 @@ class SphinxApiParser:
 
         for html_file in sorted(html_dir.glob(pattern)):
             # Skip index files and other special pages
-            if html_file.stem in ['index', 'genindex', 'search', 'py-modindex']:
+            if html_file.stem in ["index", "genindex", "search", "py-modindex"]:
                 continue
 
             page = self.parse_html_file(html_file)
@@ -97,12 +97,12 @@ class SphinxApiParser:
         Returns:
             ApiItem or None if parsing fails
         """
-        classes = dl.get('class', [])
+        classes = dl.get("class", [])
 
         # Determine the kind
         kind = None
         for cls in classes:
-            if cls in ['class', 'exception', 'function', 'method', 'property', 'attribute', 'data']:
+            if cls in ["class", "exception", "function", "method", "property", "attribute", "data"]:
                 kind = cls
                 break
 
@@ -110,18 +110,18 @@ class SphinxApiParser:
             return None
 
         # Find the dt (definition term) with the signature
-        dt = dl.find('dt', recursive=False)
+        dt = dl.find("dt", recursive=False)
         if not dt:
             return None
 
         # Extract qualified name from id
-        qualname = dt.get('id', '')
+        qualname = dt.get("id", "")
         if not qualname:
             return None
 
         # Check if private and should be excluded
-        simple_name = qualname.split('.')[-1]
-        if not self.include_private and simple_name.startswith('_') and simple_name != '__init__':
+        simple_name = qualname.split(".")[-1]
+        if not self.include_private and simple_name.startswith("_") and simple_name != "__init__":
             return None
 
         # Extract signature
@@ -131,7 +131,7 @@ class SphinxApiParser:
         sig_param_types = self._extract_types_from_signature(dt)
 
         # Find the dd (definition description) with docstring and details
-        dd = dl.find('dd', recursive=False)
+        dd = dl.find("dd", recursive=False)
         if not dd:
             # Some items might not have a description
             return ApiItem(kind=kind, qualname=qualname, signature=signature)
@@ -146,7 +146,7 @@ class SphinxApiParser:
 
         # Extract members (for classes and exceptions)
         members = None
-        if kind in ['class', 'exception']:
+        if kind in ["class", "exception"]:
             members = self._extract_members(dd)
 
         return ApiItem(
@@ -157,7 +157,7 @@ class SphinxApiParser:
             docstring=docstring,
             returns=returns if returns else None,
             raises=raises if raises else None,
-            members=members if members else None
+            members=members if members else None,
         )
 
     def _extract_types_from_signature(self, dt: Tag) -> dict[str, str]:
@@ -173,24 +173,24 @@ class SphinxApiParser:
         param_types = {}
 
         # Find all sig-param elements
-        for sig_param in dt.find_all('em', class_='sig-param'):
+        for sig_param in dt.find_all("em", class_="sig-param"):
             # Extract parameter name
-            name_span = sig_param.find('span', class_='n')
+            name_span = sig_param.find("span", class_="n")
             if name_span:
                 param_name = name_span.get_text(strip=True)
 
                 # Extract type annotation (comes after the colon)
                 # Look for the type which is in a span after the colon
-                type_spans = sig_param.find_all('span', class_='n')
+                type_spans = sig_param.find_all("span", class_="n")
                 if len(type_spans) > 1:
                     # First is parameter name, rest might be type
                     # Get all text after the parameter name
                     full_text = sig_param.get_text(strip=True)
-                    if ':' in full_text:
-                        parts = full_text.split(':', 1)
+                    if ":" in full_text:
+                        parts = full_text.split(":", 1)
                         if len(parts) > 1:
                             # Remove default value if present
-                            type_str = parts[1].split('=')[0].strip()
+                            type_str = parts[1].split("=")[0].strip()
                             param_types[param_name] = type_str
 
         return param_types
@@ -206,25 +206,25 @@ class SphinxApiParser:
             Signature string or None
         """
         # Try to find sig element
-        sig = dt.find('em', class_='sig')
+        sig = dt.find("em", class_="sig")
         if sig:
             return sig.get_text(strip=True)
 
         # Try to construct from sig-name and sig-paren
-        sig_name = dt.find('span', class_='sig-name')
+        sig_name = dt.find("span", class_="sig-name")
         if sig_name:
             name = sig_name.get_text(strip=True)
 
             # Find parameters in signature
-            sig_paren = dt.find('span', class_='sig-paren')
+            sig_paren = dt.find("span", class_="sig-paren")
             if sig_paren:
                 # Get all parameter text
-                params_span = dt.find('em', class_='sig-param')
+                params_span = dt.find("em", class_="sig-param")
                 if params_span:
                     # Collect all sig-param elements
-                    all_params = dt.find_all('em', class_='sig-param')
+                    all_params = dt.find_all("em", class_="sig-param")
                     param_strs = [p.get_text(strip=True) for p in all_params]
-                    params = ', '.join(param_strs)
+                    params = ", ".join(param_strs)
                     return f"{name}({params})"
                 else:
                     return f"{name}()"
@@ -232,9 +232,9 @@ class SphinxApiParser:
             return name
 
         # Fallback: get text from entire dt, cleaned up
-        text = dt.get_text(separator=' ', strip=True)
+        text = dt.get_text(separator=" ", strip=True)
         # Remove the permalink symbol if present
-        text = text.replace('¶', '').strip()
+        text = text.replace("¶", "").strip()
         return text if text else None
 
     def _extract_docstring(self, dd: Tag) -> Optional[str]:
@@ -248,7 +248,7 @@ class SphinxApiParser:
             Docstring text or None
         """
         # Look for the first paragraph that's not inside a special section
-        for p in dd.find_all('p', recursive=False):
+        for p in dd.find_all("p", recursive=False):
             text = p.get_text(strip=True)
             if text:
                 return text
@@ -272,19 +272,21 @@ class SphinxApiParser:
         parameters = []
 
         # First try: Look for field-list structure (used in numpydoc-style methods)
-        field_list = dd.find('dl', class_='field-list')
+        field_list = dd.find("dl", class_="field-list")
         if field_list:
             # Find the Parameters dt/dd pair
-            for dt_field in field_list.find_all('dt', recursive=False):
-                if 'parameter' in dt_field.get_text(strip=True).lower():
+            for dt_field in field_list.find_all("dt", recursive=False):
+                if "parameter" in dt_field.get_text(strip=True).lower():
                     # Get the corresponding dd
-                    dd_field = dt_field.find_next_sibling('dd')
+                    dd_field = dt_field.find_next_sibling("dd")
                     if dd_field:
                         # Now find the nested dl with actual parameters
-                        param_dl = dd_field.find('dl', recursive=False)
+                        param_dl = dd_field.find("dl", recursive=False)
                         if param_dl:
-                            for dt, dd_param in zip(param_dl.find_all('dt', recursive=False),
-                                                   param_dl.find_all('dd', recursive=False)):
+                            for dt, dd_param in zip(
+                                param_dl.find_all("dt", recursive=False),
+                                param_dl.find_all("dd", recursive=False),
+                            ):
                                 param = self._parse_parameter(dt, dd_param)
                                 if param:
                                     parameters.append(param)
@@ -292,16 +294,19 @@ class SphinxApiParser:
 
         # Second try: Look for Google-style Args section (dl.simple)
         if not parameters:
-            parameters = self._extract_google_style_section(dd, 'Args', is_param=True, sig_param_types=sig_param_types)
+            parameters = self._extract_google_style_section(
+                dd, "Args", is_param=True, sig_param_types=sig_param_types
+            )
 
         # Third try: Look for rubric-style (used in class docstrings)
         if not parameters:
-            param_section = self._find_section(dd, 'Parameters')
+            param_section = self._find_section(dd, "Parameters")
             if param_section:
-                dl = param_section.find_next_sibling('dl')
+                dl = param_section.find_next_sibling("dl")
                 if dl:
-                    for dt, dd_param in zip(dl.find_all('dt', recursive=False),
-                                           dl.find_all('dd', recursive=False)):
+                    for dt, dd_param in zip(
+                        dl.find_all("dt", recursive=False), dl.find_all("dd", recursive=False)
+                    ):
                         param = self._parse_parameter(dt, dd_param)
                         if param:
                             parameters.append(param)
@@ -320,7 +325,7 @@ class SphinxApiParser:
             Param object or None
         """
         # Extract name
-        strong = dt.find('strong')
+        strong = dt.find("strong")
         if not strong:
             # Try to get text directly from dt
             name = dt.get_text(strip=True)
@@ -331,7 +336,7 @@ class SphinxApiParser:
 
         # Extract type from classifier span
         param_type = None
-        classifier = dt.find('span', class_='classifier')
+        classifier = dt.find("span", class_="classifier")
         if classifier:
             param_type = classifier.get_text(strip=True)
 
@@ -353,19 +358,21 @@ class SphinxApiParser:
         returns_list = []
 
         # First try: Look for field-list structure (used in numpydoc methods)
-        field_list = dd.find('dl', class_='field-list')
+        field_list = dd.find("dl", class_="field-list")
         if field_list:
             # Find the Returns dt/dd pair
-            for dt_field in field_list.find_all('dt', recursive=False):
-                if 'return' in dt_field.get_text(strip=True).lower():
+            for dt_field in field_list.find_all("dt", recursive=False):
+                if "return" in dt_field.get_text(strip=True).lower():
                     # Get the corresponding dd
-                    dd_field = dt_field.find_next_sibling('dd')
+                    dd_field = dt_field.find_next_sibling("dd")
                     if dd_field:
                         # Now find the nested dl with actual return info
-                        ret_dl = dd_field.find('dl', recursive=False)
+                        ret_dl = dd_field.find("dl", recursive=False)
                         if ret_dl:
-                            for dt, dd_ret in zip(ret_dl.find_all('dt', recursive=False),
-                                                 ret_dl.find_all('dd', recursive=False)):
+                            for dt, dd_ret in zip(
+                                ret_dl.find_all("dt", recursive=False),
+                                ret_dl.find_all("dd", recursive=False),
+                            ):
                                 ret_type = dt.get_text(strip=True)
                                 desc = dd_ret.get_text(strip=True) if dd_ret else None
                                 returns_list.append(Returns(type=ret_type, desc=desc))
@@ -373,21 +380,22 @@ class SphinxApiParser:
 
         # Second try: Look for Google-style Returns section (dl.simple)
         if not returns_list:
-            returns_list = self._extract_google_style_section(dd, 'Returns', is_param=False)
+            returns_list = self._extract_google_style_section(dd, "Returns", is_param=False)
 
         # Third try: Look for rubric-style (used in class docstrings)
         if not returns_list:
-            returns_section = self._find_section(dd, 'Returns')
+            returns_section = self._find_section(dd, "Returns")
             if returns_section:
-                dl = returns_section.find_next_sibling('dl')
+                dl = returns_section.find_next_sibling("dl")
                 if dl:
-                    for dt, dd_ret in zip(dl.find_all('dt', recursive=False),
-                                         dl.find_all('dd', recursive=False)):
+                    for dt, dd_ret in zip(
+                        dl.find_all("dt", recursive=False), dl.find_all("dd", recursive=False)
+                    ):
                         ret_type = dt.get_text(strip=True)
                         desc = dd_ret.get_text(strip=True) if dd_ret else None
                         returns_list.append(Returns(type=ret_type, desc=desc))
                 else:
-                    next_p = returns_section.find_next_sibling('p')
+                    next_p = returns_section.find_next_sibling("p")
                     if next_p:
                         text = next_p.get_text(strip=True)
                         returns_list.append(Returns(text=text))
@@ -407,19 +415,21 @@ class SphinxApiParser:
         raises_list = []
 
         # First try: Look for field-list structure (used in numpydoc methods)
-        field_list = dd.find('dl', class_='field-list')
+        field_list = dd.find("dl", class_="field-list")
         if field_list:
             # Find the Raises dt/dd pair
-            for dt_field in field_list.find_all('dt', recursive=False):
-                if 'raise' in dt_field.get_text(strip=True).lower():
+            for dt_field in field_list.find_all("dt", recursive=False):
+                if "raise" in dt_field.get_text(strip=True).lower():
                     # Get the corresponding dd
-                    dd_field = dt_field.find_next_sibling('dd')
+                    dd_field = dt_field.find_next_sibling("dd")
                     if dd_field:
                         # Now find the nested dl with actual exception info
-                        exc_dl = dd_field.find('dl', recursive=False)
+                        exc_dl = dd_field.find("dl", recursive=False)
                         if exc_dl:
-                            for dt, dd_exc in zip(exc_dl.find_all('dt', recursive=False),
-                                                 exc_dl.find_all('dd', recursive=False)):
+                            for dt, dd_exc in zip(
+                                exc_dl.find_all("dt", recursive=False),
+                                exc_dl.find_all("dd", recursive=False),
+                            ):
                                 exc_type = dt.get_text(strip=True)
                                 desc = dd_exc.get_text(strip=True) if dd_exc else None
                                 raises_list.append(Raises(type=exc_type, desc=desc))
@@ -427,23 +437,26 @@ class SphinxApiParser:
 
         # Second try: Look for Google-style Raises section (dl.simple)
         if not raises_list:
-            raises_list = self._extract_google_style_section(dd, 'Raises', is_param=False)
+            raises_list = self._extract_google_style_section(dd, "Raises", is_param=False)
 
         # Third try: Look for rubric-style (used in class docstrings)
         if not raises_list:
-            raises_section = self._find_section(dd, 'Raises')
+            raises_section = self._find_section(dd, "Raises")
             if raises_section:
-                dl = raises_section.find_next_sibling('dl')
+                dl = raises_section.find_next_sibling("dl")
                 if dl:
-                    for dt, dd_exc in zip(dl.find_all('dt', recursive=False),
-                                         dl.find_all('dd', recursive=False)):
+                    for dt, dd_exc in zip(
+                        dl.find_all("dt", recursive=False), dl.find_all("dd", recursive=False)
+                    ):
                         exc_type = dt.get_text(strip=True)
                         desc = dd_exc.get_text(strip=True) if dd_exc else None
                         raises_list.append(Raises(type=exc_type, desc=desc))
 
         return raises_list
 
-    def _extract_google_style_section(self, dd: Tag, section_name: str, is_param: bool, sig_param_types: dict[str, str] = None):
+    def _extract_google_style_section(
+        self, dd: Tag, section_name: str, is_param: bool, sig_param_types: dict[str, str] = None
+    ):
         """
         Extract information from Google-style docstring sections (Args, Returns, Raises).
 
@@ -466,38 +479,40 @@ class SphinxApiParser:
 
         # Look for <dl class="simple"> OR plain <dl> at the immediate level only
         # We use recursive=False to avoid grabbing sections from nested methods
-        for dl_elem in dd.find_all('dl', recursive=False):
+        for dl_elem in dd.find_all("dl", recursive=False):
             # Check if this dl contains our section
-            for dt in dl_elem.find_all('dt', recursive=False):
+            for dt in dl_elem.find_all("dt", recursive=False):
                 dt_text = dt.get_text(strip=True)
                 if dt_text.lower().startswith(section_name.lower()):
                     # Found the section, get the corresponding dd
-                    dd_section = dt.find_next_sibling('dd')
+                    dd_section = dt.find_next_sibling("dd")
                     if dd_section:
                         if is_param:
                             # For parameters, each <p> or line might be a separate parameter
                             # Get all paragraphs in the dd
-                            paragraphs = dd_section.find_all('p', recursive=False)
+                            paragraphs = dd_section.find_all("p", recursive=False)
                             if paragraphs:
                                 for p in paragraphs:
                                     text = p.get_text(strip=True)
                                     # Split by newlines in case multiple parameters are in one paragraph
-                                    for line in text.split('\n'):
+                                    for line in text.split("\n"):
                                         line = line.strip()
-                                        if ':' in line:
-                                            parts = line.split(':', 1)
+                                        if ":" in line:
+                                            parts = line.split(":", 1)
                                             name = parts[0].strip()
                                             desc = parts[1].strip() if len(parts) > 1 else None
                                             # Get type from signature if available
                                             param_type = sig_param_types.get(name)
-                                            results.append(Param(name=name, type=param_type, desc=desc))
+                                            results.append(
+                                                Param(name=name, type=param_type, desc=desc)
+                                            )
                             else:
                                 # Fallback: split by newlines
                                 text = dd_section.get_text(strip=True)
-                                for line in text.split('\n'):
+                                for line in text.split("\n"):
                                     line = line.strip()
-                                    if ':' in line:
-                                        parts = line.split(':', 1)
+                                    if ":" in line:
+                                        parts = line.split(":", 1)
                                         name = parts[0].strip()
                                         desc = parts[1].strip() if len(parts) > 1 else None
                                         # Get type from signature if available
@@ -506,12 +521,12 @@ class SphinxApiParser:
                         else:
                             # For Returns/Raises: just the description text
                             text = dd_section.get_text(strip=True)
-                            if section_name == 'Returns':
+                            if section_name == "Returns":
                                 results.append(Returns(text=text))
-                            elif section_name == 'Raises':
+                            elif section_name == "Raises":
                                 # Check if it starts with an exception type
-                                if ':' in text:
-                                    parts = text.split(':', 1)
+                                if ":" in text:
+                                    parts = text.split(":", 1)
                                     exc_type = parts[0].strip()
                                     desc = parts[1].strip() if len(parts) > 1 else None
                                     results.append(Raises(type=exc_type, desc=desc))
@@ -537,10 +552,14 @@ class SphinxApiParser:
         members = []
 
         # Find all nested dl elements with py class
-        for nested_dl in dd.find_all('dl', class_=re.compile(r'\bpy\b'), recursive=True):
+        for nested_dl in dd.find_all("dl", class_=re.compile(r"\bpy\b"), recursive=True):
             # Make sure this is a direct member (not a member of a nested class)
-            parent_dl = nested_dl.find_parent('dl', class_=re.compile(r'\bpy\b'))
-            if parent_dl and parent_dl.get('class') and any(c in parent_dl.get('class', []) for c in ['class', 'exception']):
+            parent_dl = nested_dl.find_parent("dl", class_=re.compile(r"\bpy\b"))
+            if (
+                parent_dl
+                and parent_dl.get("class")
+                and any(c in parent_dl.get("class", []) for c in ["class", "exception"])
+            ):
                 # This is a direct member of our class
                 member = self._parse_dl_element(nested_dl)
                 if member:
@@ -560,12 +579,12 @@ class SphinxApiParser:
             Tag for the section header or None
         """
         # Look for rubric with section name
-        for rubric in dd.find_all(['p', 'div', 'dt'], class_='rubric'):
+        for rubric in dd.find_all(["p", "div", "dt"], class_="rubric"):
             if section_name.lower() in rubric.get_text(strip=True).lower():
                 return rubric
 
         # Also check for regular headings
-        for heading in dd.find_all(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']):
+        for heading in dd.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
             if section_name.lower() in heading.get_text(strip=True).lower():
                 return heading
 

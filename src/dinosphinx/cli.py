@@ -26,12 +26,16 @@ def cli():
 
 
 @cli.command()
-@click.argument('source', type=click.Path(exists=True, path_type=Path))
-@click.argument('output', type=click.Path(path_type=Path))
-@click.option('--config', '-c', type=click.Path(exists=True, path_type=Path),
-              help='Path to configuration file')
-@click.option('--verbose', '-v', is_flag=True, help='Enable verbose output')
-@click.option('--clean', is_flag=True, help='Clean output directory before conversion')
+@click.argument("source", type=click.Path(exists=True, path_type=Path))
+@click.argument("output", type=click.Path(path_type=Path))
+@click.option(
+    "--config",
+    "-c",
+    type=click.Path(exists=True, path_type=Path),
+    help="Path to configuration file",
+)
+@click.option("--verbose", "-v", is_flag=True, help="Enable verbose output")
+@click.option("--clean", is_flag=True, help="Clean output directory before conversion")
 def convert(source: Path, output: Path, config: Optional[Path], verbose: bool, clean: bool):
     """Convert Sphinx JSON output to Docusaurus format.
 
@@ -47,7 +51,7 @@ def convert(source: Path, output: Path, config: Optional[Path], verbose: bool, c
         task_config = progress.add_task("Loading configuration...", total=None)
         config_data = {}
         if config:
-            with open(config, 'r') as f:
+            with open(config, "r") as f:
                 config_data = json.load(f)
         progress.update(task_config, completed=True)
 
@@ -55,6 +59,7 @@ def convert(source: Path, output: Path, config: Optional[Path], verbose: bool, c
         if clean and output.exists():
             task_clean = progress.add_task("Cleaning output directory...", total=None)
             import shutil
+
             shutil.rmtree(output)
             progress.update(task_clean, completed=True)
 
@@ -83,11 +88,20 @@ def convert(source: Path, output: Path, config: Optional[Path], verbose: bool, c
 
 
 @cli.command()
-@click.argument('source', type=click.Path(exists=True, path_type=Path))
-@click.option('--output', '-o', type=click.Path(path_type=Path), required=True,
-              help='Output directory for Docusaurus files')
-@click.option('--config', '-c', type=click.Path(exists=True, path_type=Path),
-              help='Path to configuration file')
+@click.argument("source", type=click.Path(exists=True, path_type=Path))
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(path_type=Path),
+    required=True,
+    help="Output directory for Docusaurus files",
+)
+@click.option(
+    "--config",
+    "-c",
+    type=click.Path(exists=True, path_type=Path),
+    help="Path to configuration file",
+)
 def watch(source: Path, output: Path, config: Optional[Path]):
     """Watch Sphinx JSON directory for changes and auto-convert.
 
@@ -99,12 +113,13 @@ def watch(source: Path, output: Path, config: Optional[Path]):
         def on_modified(self, event):
             if event.is_directory:
                 return
-            if Path(event.src_path).suffix == '.json':
+            if Path(event.src_path).suffix == ".json":
                 console.print(f"[blue]↻[/blue] Detected change in {event.src_path}")
                 # Trigger conversion
                 ctx = click.Context(convert)
-                ctx.invoke(convert, source=source, output=output,
-                          config=config, verbose=False, clean=False)
+                ctx.invoke(
+                    convert, source=source, output=output, config=config, verbose=False, clean=False
+                )
 
     event_handler = ConversionHandler()
     observer = Observer()
@@ -121,24 +136,36 @@ def watch(source: Path, output: Path, config: Optional[Path]):
 
 
 @cli.command()
-@click.argument('source', type=click.Path(exists=True, path_type=Path))
-@click.argument('output', type=click.Path(path_type=Path))
-@click.option('--pattern', '-p', default='*.html',
-              help='Glob pattern for HTML files (default: *.html)')
-@click.option('--include-private', is_flag=True,
-              help='Include private members (starting with _)')
-@click.option('--per-page', is_flag=True,
-              help='Generate separate JSON file for each page')
-@click.option('--generate-mdx', is_flag=True,
-              help='Generate MDX files for Docusaurus')
-@click.option('--mdx-output', type=click.Path(path_type=Path),
-              help='Output directory for MDX files (default: same as JSON output)')
-@click.option('--json-import-path', default='@site/static/api-data/api.json',
-              help='Import path for JSON in MDX files')
-@click.option('--verbose', '-v', is_flag=True, help='Enable verbose output')
-def parse_html(source: Path, output: Path, pattern: str, include_private: bool,
-               per_page: bool, generate_mdx: bool, mdx_output: Optional[Path],
-               json_import_path: str, verbose: bool):
+@click.argument("source", type=click.Path(exists=True, path_type=Path))
+@click.argument("output", type=click.Path(path_type=Path))
+@click.option(
+    "--pattern", "-p", default="*.html", help="Glob pattern for HTML files (default: *.html)"
+)
+@click.option("--include-private", is_flag=True, help="Include private members (starting with _)")
+@click.option("--per-page", is_flag=True, help="Generate separate JSON file for each page")
+@click.option("--generate-mdx", is_flag=True, help="Generate MDX files for Docusaurus")
+@click.option(
+    "--mdx-output",
+    type=click.Path(path_type=Path),
+    help="Output directory for MDX files (default: same as JSON output)",
+)
+@click.option(
+    "--json-import-path",
+    default="@site/static/api-data/api.json",
+    help="Import path for JSON in MDX files",
+)
+@click.option("--verbose", "-v", is_flag=True, help="Enable verbose output")
+def parse_html(
+    source: Path,
+    output: Path,
+    pattern: str,
+    include_private: bool,
+    per_page: bool,
+    generate_mdx: bool,
+    mdx_output: Optional[Path],
+    json_import_path: str,
+    verbose: bool,
+):
     """Parse Sphinx HTML output to PyClass.tsx-compatible JSON.
 
     SOURCE: Path to Sphinx HTML build directory or single HTML file
@@ -157,6 +184,7 @@ def parse_html(source: Path, output: Path, pattern: str, include_private: bool,
             # Parse single file
             bundle_data = parser.parse_html_file(source)
             from .parser.api_models import ApiBundle
+
             bundle = ApiBundle(pages=[bundle_data])
         else:
             # Parse directory
@@ -199,9 +227,13 @@ def parse_html(source: Path, output: Path, pattern: str, include_private: bool,
 
 
 @cli.command()
-@click.option('--output', '-o', type=click.Path(path_type=Path),
-              default=Path('dinosphinx.yaml'),
-              help='Output path for configuration file')
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(path_type=Path),
+    default=Path("dinosphinx.yaml"),
+    help="Output path for configuration file",
+)
 def init(output: Path):
     """Initialize a new dinosphinx configuration file."""
     config_template = {
@@ -211,22 +243,19 @@ def init(output: Path):
             "style": "minimal",
             "show_source": True,
             "group_by": "module",
-            "syntax_theme": "github-dark"
+            "syntax_theme": "github-dark",
         },
-        "exclude": [
-            "**/test_*.json",
-            "**/internal/**"
-        ],
+        "exclude": ["**/test_*.json", "**/internal/**"],
         "transform": {
             "flatten_modules": False,
             "include_private": False,
-            "include_inherited": True
-        }
+            "include_inherited": True,
+        },
     }
 
     import yaml
 
-    with open(output, 'w') as f:
+    with open(output, "w") as f:
         yaml.dump(config_template, f, default_flow_style=False)
 
     console.print(f"[green]✓[/green] Created configuration file at {output}")
@@ -242,5 +271,5 @@ def main():
     cli()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

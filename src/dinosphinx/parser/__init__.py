@@ -8,17 +8,10 @@ from .models import (
     SphinxMethod,
     SphinxParameter,
     SphinxAttribute,
-    APIData
+    APIData,
 )
 from .api_parser import SphinxApiParser
-from .api_models import (
-    ApiItem,
-    ApiPage,
-    ApiBundle,
-    Param,
-    Returns,
-    Raises
-)
+from .api_models import ApiItem, ApiPage, ApiBundle, Param, Returns, Raises
 
 __all__ = [
     # Legacy models and parser
@@ -37,5 +30,5 @@ __all__ = [
     "ApiBundle",
     "Param",
     "Returns",
-    "Raises"
+    "Raises",
 ]

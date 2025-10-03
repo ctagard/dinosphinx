@@ -278,12 +278,12 @@ class TestSphinxApiParser:
         page = parser.parse_html_string(html, title="mymodule")
 
         # Should be able to convert to JSON dict
-        json_dict = page.model_dump(exclude_none=True, mode='json')
+        json_dict = page.model_dump(exclude_none=True, mode="json")
 
-        assert json_dict['title'] == 'mymodule'
-        assert len(json_dict['items']) == 1
-        assert json_dict['items'][0]['kind'] == 'function'
-        assert json_dict['items'][0]['qualname'] == 'mymodule.test'
+        assert json_dict["title"] == "mymodule"
+        assert len(json_dict["items"]) == 1
+        assert json_dict["items"][0]["kind"] == "function"
+        assert json_dict["items"][0]["qualname"] == "mymodule.test"
 
     def test_empty_html(self, parser):
         """Test parsing empty HTML."""
@@ -318,6 +318,6 @@ class TestSphinxApiParser:
 
         # Inner class should be a member
         assert page.items[0].members is not None
-        inner_classes = [m for m in page.items[0].members if m.kind == 'class']
+        inner_classes = [m for m in page.items[0].members if m.kind == "class"]
         assert len(inner_classes) == 1
         assert inner_classes[0].qualname == "mymodule.Outer.Inner"

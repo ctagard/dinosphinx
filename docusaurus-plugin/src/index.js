@@ -42,14 +42,11 @@ module.exports = function dinosphinxPlugin(context, options) {
       }
 
       // Create data for theme components
-      const apiConfigData = await createData(
-        'api-config.json',
-        JSON.stringify(apiConfig)
-      );
+      const apiConfigData = await createData('api-config.json', JSON.stringify(apiConfig));
 
       // Load sidebar if exists
       let sidebar = {};
-      if (sidebarPath || await fileExists(path.join(apiPath, 'sidebar.json'))) {
+      if (sidebarPath || (await fileExists(path.join(apiPath, 'sidebar.json')))) {
         const sidebarFile = sidebarPath || path.join(apiPath, 'sidebar.json');
         try {
           const sidebarContent = await fs.readFile(sidebarFile, 'utf-8');
