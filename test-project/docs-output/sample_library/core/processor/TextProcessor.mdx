@@ -1,0 +1,106 @@
+---
+id: sample_library-core-processor-TextProcessor
+title: TextProcessor
+sidebar_label: TextProcessor
+tags:
+  - class
+  - api
+  - processor
+---
+
+# TextProcessor
+
+```python
+class TextProcessor(name: str = 'text_processor', config: Dict[str, Any] | None = None)
+```
+
+Bases:DataProcessor
+
+## Inheritance
+
+```
+TextProcessor
+  └── name: str = 'text_processor'
+  └── config: Dict[str
+  └── Any] | None = None
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **name** | `str, default=”text_processor”` | The processor name identifier. |
+| **config** = `FalseConvert` | `dict,optional` | Configuration options:lowercasebool, default=FalseConvert text to lowercase.uppercasebool, default=FalseConvert text to uppercase.stripbool, default=TrueRemove leading/trailing whitespace.replacedict, optionalDictionary mapping patterns to replacements. |
+| **data** | `str` | The text to process. |
+| **name** | `str, default=”text_processor”` | The processor name identifier. |
+| **config** = `FalseConvert` | `dict,optional` | Configuration options:lowercasebool, default=FalseConvert text to lowercase.uppercasebool, default=FalseConvert text to uppercase.stripbool, default=TrueRemove leading/trailing whitespace.replacedict, optionalDictionary mapping patterns to replacements. |
+| **data** | `str` | The text to process. |
+| **data** | `str` | The text to process. |
+
+## Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| **name** | `str` | The processor name. |
+| **config** | `dict` | Configuration settings. |
+| **processed_count** | `int` | Number of texts processed. |
+| **add_validator(validator)** | `Any` | Add a validation function to the processor. |
+| **get_stats()** | `Any` | Get processor statistics. |
+| **process(data)** | `Any` | Process text data. |
+| **reset()** | `Any` | Reset the processor state. |
+| **transform(data_list)** | `Any` | Transform a list of data items. |
+| **validate(data)** | `Any` | Validate data using all registered validators. |
+
+## Methods
+
+| Method | Description |
+|--------|-------------|
+| [**process**](#process) | Process text data. |
+
+## Examples
+
+```python
+Basic text processing:>>>proc=TextProcessor("text",{"lowercase":True,"strip":True})>>>proc.process("  HELLO WORLD  ")'hello world'Uppercase conversion:>>>proc=TextProcessor("text",{"uppercase":True})>>>proc.transform(["hello","world"])['HELLO', 'WORLD']__init__(name:str='text_processor',config:Dict[str,Any]|None=None)[source]¶process(data:str)→str[source]¶Process text data.Parameters:datastrThe text to process.Returns:strProcessed text string.Examples>>>proc=TextProcessor(config={"strip":True,"lowercase":True})>>>proc.process("  HELLO  ")'hello'
+```
+
+## Method Details
+
+### __init__
+
+```python
+def __init__(name, config, data, name, config, data, data)
+```
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **name** | `str, default=”text_processor”` | The processor name identifier. |
+| **config** = `FalseConvert` | `dict,optional` | Configuration options:lowercasebool, default=FalseConvert text to lowercase.uppercasebool, default=FalseConvert text to uppercase.stripbool, default=TrueRemove leading/trailing whitespace.replacedict, optionalDictionary mapping patterns to replacements. |
+| **data** | `str` | The text to process. |
+| **name** | `str, default=”text_processor”` | The processor name identifier. |
+| **config** = `FalseConvert` | `dict,optional` | Configuration options:lowercasebool, default=FalseConvert text to lowercase.uppercasebool, default=FalseConvert text to uppercase.stripbool, default=TrueRemove leading/trailing whitespace.replacedict, optionalDictionary mapping patterns to replacements. |
+| **data** | `str` | The text to process. |
+| **data** | `str` | The text to process. |
+
+### __init__
+
+```python
+def __init__()
+```
+
+### process
+
+```python
+def process(data, data)
+```
+
+Process text data.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **data** | `str` | The text to process. |
+| **data** | `str` | The text to process. |
+

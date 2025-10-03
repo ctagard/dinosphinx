@@ -1,0 +1,131 @@
+{
+  "apiSidebar": [
+    {
+      "type": "category",
+      "label": "Classes",
+      "items": [
+        {
+          "type": "doc",
+          "id": "sample_library-core-DataProcessor",
+          "label": "DataProcessor"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-core-Pipeline",
+          "label": "Pipeline"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-core-PipelineStage",
+          "label": "PipelineStage"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-core-pipeline-PipelineStatus",
+          "label": "PipelineStatus"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-core-pipeline-PipelineStage",
+          "label": "PipelineStage"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-core-pipeline-Pipeline",
+          "label": "Pipeline"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-core-processor-DataProcessor",
+          "label": "DataProcessor"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-core-processor-TextProcessor",
+          "label": "TextProcessor"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-core-processor-NumericProcessor",
+          "label": "NumericProcessor"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-DataProcessor",
+          "label": "DataProcessor"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-Pipeline",
+          "label": "Pipeline"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-User",
+          "label": "User"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-Product",
+          "label": "Product"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-Order",
+          "label": "Order"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-models-User",
+          "label": "User"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-models-Product",
+          "label": "Product"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-models-Order",
+          "label": "Order"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-models-order-OrderStatus",
+          "label": "OrderStatus"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-models-order-OrderItem",
+          "label": "OrderItem"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-models-order-Order",
+          "label": "Order"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-models-product-Product",
+          "label": "Product"
+        },
+        {
+          "type": "doc",
+          "id": "sample_library-models-user-User",
+          "label": "User"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Functions",
+      "items": [
+        {
+          "type": "doc",
+          "id": "functions-functions",
+          "label": "Functions"
+        }
+      ]
+    }
+  ]
+}

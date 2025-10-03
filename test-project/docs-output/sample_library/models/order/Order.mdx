@@ -1,0 +1,118 @@
+---
+id: sample_library-models-order-Order
+title: Order
+sidebar_label: Order
+tags:
+  - class
+  - api
+  - order
+---
+
+# Order
+
+```python
+class Order(user: ~sample_library.models.user.User, order_number: str, items: ~typing.List[~sample_library.models.order.OrderItem] = <factory>, status: ~sample_library.models.order.OrderStatus = OrderStatus.PENDING, created_at: ~datetime.datetime = <factory>, updated_at: ~datetime.datetime = <factory>)
+```
+
+Bases:object
+
+## Inheritance
+
+```
+Order
+  └── user: ~sample_library.models.user.User
+  └── order_number: str
+  └── items: ~typing.List[~sample_library.models.order.OrderItem] = <factory>
+  └── status: ~sample_library.models.order.OrderStatus = OrderStatus.PENDING
+  └── created_at: ~datetime.datetime = <factory>
+  └── updated_at: ~datetime.datetime = <factory>
+```
+
+## Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| **add_item(product, quantity)** | `Any` | Add an item to the order. |
+| **cancel()** | `Any` | Cancel the order. |
+| **get_item_count()** | `Any` | Get total number of items. |
+| **get_total()** | `Any` | Calculate total order amount. |
+| **remove_item(sku)** | `Any` | Remove an item from the order by SKU. |
+| **to_dict()** | `Any` | Convert order to dictionary. |
+| **update_status(status)** | `Any` | Update order status. |
+
+## Methods
+
+| Method | Description |
+|--------|-------------|
+| [**add_item**](#add_item) | Add an item to the order. |
+| [**remove_item**](#remove_item) | Remove an item from the order by SKU. |
+| [**get_total**](#get_total) | Calculate total order amount. |
+| [**get_item_count**](#get_item_count) | Get total number of items. |
+| [**update_status**](#update_status) | Update order status. |
+| [**cancel**](#cancel) | Cancel the order. |
+| [**to_dict**](#to_dict) | Convert order to dictionary. |
+
+## Method Details
+
+### add_item
+
+```python
+def add_item()
+```
+
+Add an item to the order.
+
+### remove_item
+
+```python
+def remove_item()
+```
+
+Remove an item from the order by SKU.
+
+### get_total
+
+```python
+def get_total()
+```
+
+Calculate total order amount.
+
+### get_item_count
+
+```python
+def get_item_count()
+```
+
+Get total number of items.
+
+### update_status
+
+```python
+def update_status()
+```
+
+Update order status.
+
+### cancel
+
+```python
+def cancel()
+```
+
+Cancel the order.
+
+### to_dict
+
+```python
+def to_dict()
+```
+
+Convert order to dictionary.
+
+### __init__
+
+```python
+def __init__()
+```
+

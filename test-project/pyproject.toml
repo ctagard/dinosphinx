@@ -1,0 +1,13 @@
+[project]
+name = "sample-library"
+version = "0.1.0"
+description = "Sample library for testing dinosphinx"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+docs = [
+    "sphinx>=7.0.0",
+    "sphinx-rtd-theme>=2.0.0",
+    "numpydoc>=1.6.0",
+]

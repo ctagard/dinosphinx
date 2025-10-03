@@ -1,0 +1,100 @@
+---
+id: sample_library-core-processor-NumericProcessor
+title: NumericProcessor
+sidebar_label: NumericProcessor
+tags:
+  - class
+  - api
+  - processor
+---
+
+# NumericProcessor
+
+```python
+class NumericProcessor(name: str, config: Dict[str, Any] | None = None)
+```
+
+Bases:DataProcessor
+
+## Inheritance
+
+```
+NumericProcessor
+  └── name: str
+  └── config: Dict[str
+  └── Any] | None = None
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **name** | `str, default=”numeric_processor”` | The processor name identifier. |
+| **config** | `dict,optional` | Configuration options:roundint, optionalNumber of decimal places for rounding.minfloat, optionalMinimum allowed value (values below are clamped).maxfloat, optionalMaximum allowed value (values above are clamped).scalefloat, optionalMultiplicative scaling factor. |
+| **data** | `float` | The number to process. |
+| **name** | `str, default=”numeric_processor”` | The processor name identifier. |
+| **config** | `dict,optional` | Configuration options:roundint, optionalNumber of decimal places for rounding.minfloat, optionalMinimum allowed value (values below are clamped).maxfloat, optionalMaximum allowed value (values above are clamped).scalefloat, optionalMultiplicative scaling factor. |
+| **data** | `float` | The number to process. |
+| **data** | `float` | The number to process. |
+
+## Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| **name** | `str` | The processor name. |
+| **config** | `dict` | Configuration settings. |
+| **processed_count** | `int` | Number of values processed. |
+| **add_validator(validator)** | `Any` | Add a validation function to the processor. |
+| **get_stats()** | `Any` | Get processor statistics. |
+| **process(data)** | `Any` | Process numeric data. |
+| **reset()** | `Any` | Reset the processor state. |
+| **transform(data_list)** | `Any` | Transform a list of data items. |
+| **validate(data)** | `Any` | Validate data using all registered validators. |
+
+## Methods
+
+| Method | Description |
+|--------|-------------|
+| [**process**](#process) | Process numeric data. |
+
+## Examples
+
+```python
+Round to 2 decimal places:>>>proc=NumericProcessor(config={"round":2})>>>proc.process(3.14159)3.14Clamp to range [0, 100]:>>>proc=NumericProcessor(config={"min":0,"max":100})>>>proc.transform([-10,50,150])[0, 50, 100]process(data:float)→float[source]¶Process numeric data.Parameters:datafloatThe number to process.Returns:floatProcessed number.Examples>>>proc=NumericProcessor(config={"round":1,"scale":2})>>>proc.process(3.14)6.3
+```
+
+## Method Details
+
+### __init__
+
+```python
+def __init__(name, config, data, name, config, data, data)
+```
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **name** | `str, default=”numeric_processor”` | The processor name identifier. |
+| **config** | `dict,optional` | Configuration options:roundint, optionalNumber of decimal places for rounding.minfloat, optionalMinimum allowed value (values below are clamped).maxfloat, optionalMaximum allowed value (values above are clamped).scalefloat, optionalMultiplicative scaling factor. |
+| **data** | `float` | The number to process. |
+| **name** | `str, default=”numeric_processor”` | The processor name identifier. |
+| **config** | `dict,optional` | Configuration options:roundint, optionalNumber of decimal places for rounding.minfloat, optionalMinimum allowed value (values below are clamped).maxfloat, optionalMaximum allowed value (values above are clamped).scalefloat, optionalMultiplicative scaling factor. |
+| **data** | `float` | The number to process. |
+| **data** | `float` | The number to process. |
+
+### process
+
+```python
+def process(data, data)
+```
+
+Process numeric data.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **data** | `float` | The number to process. |
+| **data** | `float` | The number to process. |
+

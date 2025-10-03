@@ -1,0 +1,250 @@
+---
+id: sample_library-core-processor-DataProcessor
+title: DataProcessor
+sidebar_label: DataProcessor
+tags:
+  - class
+  - api
+  - processor
+---
+
+# DataProcessor
+
+```python
+class DataProcessor(name: str, config: Dict[str, Any] | None = None)
+```
+
+Bases:ABC
+
+## Inheritance
+
+```
+DataProcessor
+  └── name: str
+  └── config: Dict[str
+  └── Any] | None = None
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **name** | `str` | The name identifier for this processor instance. Used for logging
+and statistics tracking. |
+| **config** = `FalseIf` | `dict,optional` | Configuration dictionary controlling processor behavior. Supported
+options include:strictbool, default=FalseIf True, raises exceptions on processing errors. If False,
+errors are logged and processing continues.max_retriesint, default=0Number of times to retry processing on failure.timeoutfloat, optionalMaximum time in seconds allowed for processing a single item. |
+| **data** | `any` | The data item to process. The expected type depends on
+the specific processor implementation. |
+| **data_list** | `list` | List of items to process. Each item will be passed to
+theprocessmethod individually. |
+| **validator** | `callable()` | A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions. |
+| **data** | `any` | The data to validate. |
+| **name** | `str` | The name identifier for this processor instance. Used for logging
+and statistics tracking. |
+| **config** = `FalseIf` | `dict,optional` | Configuration dictionary controlling processor behavior. Supported
+options include:strictbool, default=FalseIf True, raises exceptions on processing errors. If False,
+errors are logged and processing continues.max_retriesint, default=0Number of times to retry processing on failure.timeoutfloat, optionalMaximum time in seconds allowed for processing a single item. |
+| **data** | `any` | The data item to process. The expected type depends on
+the specific processor implementation. |
+| **data** | `any` | The data item to process. The expected type depends on
+the specific processor implementation. |
+| **data_list** | `list` | List of items to process. Each item will be passed to
+theprocessmethod individually. |
+| **data_list** | `list` | List of items to process. Each item will be passed to
+theprocessmethod individually. |
+| **validator** | `callable()` | A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions. |
+| **validator** | `callable()` | A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions. |
+| **data** | `any` | The data to validate. |
+| **data** | `any` | The data to validate. |
+
+## Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| **name** | `str` | The processor name provided during initialization. |
+| **config** | `dict` | Configuration settings dictionary. |
+| **processed_count** | `int` | Running count of successfully processed items. |
+| **add_validator(validator)** | `Any` | Add a validation function to the processor. |
+| **get_stats()** | `Any` | Get processor statistics. |
+| **process(data)** | `Any` | Process a single data item. |
+| **reset()** | `Any` | Reset the processor state. |
+| **transform(data_list)** | `Any` | Transform a list of data items. |
+| **validate(data)** | `Any` | Validate data using all registered validators. |
+
+## Methods
+
+| Method | Description |
+|--------|-------------|
+| [**process**](#process) | Process a single data item. |
+| [**transform**](#transform) | Transform a list of data items. |
+| [**add_validator**](#add_validator) | Add a validation function to the processor. |
+| [**validate**](#validate) | Validate data using all registered validators. |
+| [**reset**](#reset) | Reset the processor state. |
+| [**get_stats**](#get_stats) | Get processor statistics. |
+
+## Notes
+
+This is an abstract base class and cannot be instantiated directly.
+Subclasses must implement the abstractprocessmethod.The processor maintains internal state throughprocessed_count,
+which can be reset using theresetmethod.
+
+## Examples
+
+```python
+Create a custom processor that uppercases strings:>>>classUppercaseProcessor(DataProcessor):...defprocess(self,data):...returnstr(data).upper()>>>>>>processor=UppercaseProcessor("uppercase",{"strict":True})>>>processor.transform(["hello","world"])['HELLO', 'WORLD']Process data with error handling:>>>processor=UppercaseProcessor("uppercase",{"strict":False})>>>processor.transform(["hello",None,"world"])# None will be skipped['HELLO', 'WORLD']Track processing statistics:>>>processor.get_stats(){'name': 'uppercase', 'processed_count': 2, 'config': {'strict': False}}__init__(name:str,config:Dict[str,Any]|None=None)[source]¶abstractprocess(data:Any)→Any[source]¶Process a single data item.This method must be implemented by subclasses to define
+the actual processing logic. The implementation should be
+idempotent when possible.Parameters:dataanyThe data item to process. The expected type depends on
+the specific processor implementation.Returns:anyThe processed data. The return type depends on the
+processor implementation.Raises:NotImplementedErrorAlways raised, as this is an abstract method that must
+be implemented by subclasses.See alsotransformProcess multiple items in batchExamples>>>classDoubleProcessor(DataProcessor):...defprocess(self,data):...returndata*2>>>>>>proc=DoubleProcessor("double")>>>proc.process(5)10transform(data_list:List[Any])→List[Any][source]¶Transform a list of data items.Applies theprocessmethod to each item in the list,
+with error handling controlled by thestrictconfiguration
+parameter.Parameters:data_listlistList of items to process. Each item will be passed to
+theprocessmethod individually.Returns:listList of processed items. May be shorter than input list
+if strict mode is disabled and errors occurred.Raises:ValueErrorIfdata_listis empty andstrictmode is enabled in
+the configuration.ExceptionAny exception raised byprocessmethod whenstrictmode is enabled.See alsoprocessProcess a single itemadd_validatorAdd validation before processingNotesThe method updatesprocessed_countfor each successfully
+processed item.In non-strict mode, errors are logged but do not interrupt
+processing of remaining items.Examples>>>classAddOneProcessor(DataProcessor):...defprocess(self,data):...returndata+1>>>>>>proc=AddOneProcessor("add_one")>>>proc.transform([1,2,3,4,5])[2, 3, 4, 5, 6]Handle errors gracefully:>>>proc=AddOneProcessor("add_one",{"strict":False})>>>proc.transform([1,"bad",3])# "bad" + 1 fails, is skipped[2, 4]add_validator(validator:Callable[[Any],bool])→None[source]¶Add a validation function to the processor.Validators are called by thevalidatemethod and can be used
+to check data before processing.Parameters:validatorcallable()A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions.See alsovalidateRun all validators on dataExamples>>>proc=TextProcessor("text")>>>proc.add_validator(lambdax:len(x)>0)>>>proc.add_validator(lambdax:isinstance(x,str))>>>proc.validate("hello")True>>>proc.validate("")Falsevalidate(data:Any)→bool[source]¶Validate data using all registered validators.Parameters:dataanyThe data to validate.Returns:boolTrue if all validators pass, False if any validator fails.See alsoadd_validatorRegister a new validatorExamples>>>proc=TextProcessor("text")>>>proc.add_validator(lambdax:isinstance(x,str))>>>proc.validate("hello")True>>>proc.validate(123)Falsereset()→None[source]¶Reset the processor state.Clears theprocessed_countcounter. Does not affect
+configuration or registered validators.See alsoget_statsRetrieve current statisticsExamples>>>proc=TextProcessor("text")>>>proc.transform(["a","b","c"])>>>proc.processed_count3>>>proc.reset()>>>proc.processed_count0get_stats()→Dict[str,Any][source]¶Get processor statistics.Returns:dictDictionary containing:
+- ‘name’ : str, the processor name
+- ‘processed_count’ : int, number of items processed
+- ‘config’ : dict, the configuration dictionaryExamples>>>proc=TextProcessor("text",{"strict":True})>>>proc.transform(["hello"])>>>proc.get_stats(){'name': 'text', 'processed_count': 1, 'config': {'strict': True}}
+```
+
+## Method Details
+
+### __init__
+
+```python
+def __init__(name, config, data, data_list, validator, data, name, config, data, data, data_list, data_list, validator, validator, data, data)
+```
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **name** | `str` | The name identifier for this processor instance. Used for logging
+and statistics tracking. |
+| **config** = `FalseIf` | `dict,optional` | Configuration dictionary controlling processor behavior. Supported
+options include:strictbool, default=FalseIf True, raises exceptions on processing errors. If False,
+errors are logged and processing continues.max_retriesint, default=0Number of times to retry processing on failure.timeoutfloat, optionalMaximum time in seconds allowed for processing a single item. |
+| **data** | `any` | The data item to process. The expected type depends on
+the specific processor implementation. |
+| **data_list** | `list` | List of items to process. Each item will be passed to
+theprocessmethod individually. |
+| **validator** | `callable()` | A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions. |
+| **data** | `any` | The data to validate. |
+| **name** | `str` | The name identifier for this processor instance. Used for logging
+and statistics tracking. |
+| **config** = `FalseIf` | `dict,optional` | Configuration dictionary controlling processor behavior. Supported
+options include:strictbool, default=FalseIf True, raises exceptions on processing errors. If False,
+errors are logged and processing continues.max_retriesint, default=0Number of times to retry processing on failure.timeoutfloat, optionalMaximum time in seconds allowed for processing a single item. |
+| **data** | `any` | The data item to process. The expected type depends on
+the specific processor implementation. |
+| **data** | `any` | The data item to process. The expected type depends on
+the specific processor implementation. |
+| **data_list** | `list` | List of items to process. Each item will be passed to
+theprocessmethod individually. |
+| **data_list** | `list` | List of items to process. Each item will be passed to
+theprocessmethod individually. |
+| **validator** | `callable()` | A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions. |
+| **validator** | `callable()` | A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions. |
+| **data** | `any` | The data to validate. |
+| **data** | `any` | The data to validate. |
+
+### __init__
+
+```python
+def __init__()
+```
+
+### process
+
+```python
+def process(data, data)
+```
+
+Process a single data item.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **data** | `any` | The data item to process. The expected type depends on
+the specific processor implementation. |
+| **data** | `any` | The data item to process. The expected type depends on
+the specific processor implementation. |
+
+### transform
+
+```python
+def transform(data_list, data_list)
+```
+
+Transform a list of data items.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **data_list** | `list` | List of items to process. Each item will be passed to
+theprocessmethod individually. |
+| **data_list** | `list` | List of items to process. Each item will be passed to
+theprocessmethod individually. |
+
+### add_validator
+
+```python
+def add_validator(validator, validator)
+```
+
+Add a validation function to the processor.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **validator** | `callable()` | A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions. |
+| **validator** | `callable()` | A function that takes a data item and returns True if valid,
+False otherwise. Should not raise exceptions. |
+
+### validate
+
+```python
+def validate(data, data)
+```
+
+Validate data using all registered validators.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| **data** | `any` | The data to validate. |
+| **data** | `any` | The data to validate. |
+
+### reset
+
+```python
+def reset()
+```
+
+Reset the processor state.
+
+### get_stats
+
+```python
+def get_stats()
+```
+
+Get processor statistics.
+

@@ -1,0 +1,112 @@
+---
+id: sample_library-User
+title: User
+sidebar_label: User
+tags:
+  - class
+  - api
+  - sample_library
+---
+
+# User
+
+```python
+class User(username: str, email: str, first_name: str, last_name: str, id: int | None = None, created_at: ~datetime.datetime = <factory>, is_active: bool = True, roles: ~typing.List[str] = <factory>)
+```
+
+Bases:object
+
+## Inheritance
+
+```
+User
+  └── username: str
+  └── email: str
+  └── first_name: str
+  └── last_name: str
+  └── id: int | None = None
+  └── created_at: ~datetime.datetime = <factory>
+  └── is_active: bool = True
+  └── roles: ~typing.List[str] = <factory>
+```
+
+## Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| **full_name** | `Any` | Get the user's full name. |
+| **id** | `Any` |  |
+| **activate()** | `Any` | Activate the user account. |
+| **add_role(role)** | `Any` | Add a role to the user. |
+| **deactivate()** | `Any` | Deactivate the user account. |
+| **has_role(role)** | `Any` | Check if user has a specific role. |
+| **remove_role(role)** | `Any` | Remove a role from the user. |
+| **to_dict()** | `Any` | Convert user to dictionary. |
+
+## Methods
+
+| Method | Description |
+|--------|-------------|
+| [**add_role**](#add_role) | Add a role to the user. |
+| [**remove_role**](#remove_role) | Remove a role from the user. |
+| [**has_role**](#has_role) | Check if user has a specific role. |
+| [**deactivate**](#deactivate) | Deactivate the user account. |
+| [**activate**](#activate) | Activate the user account. |
+| [**to_dict**](#to_dict) | Convert user to dictionary. |
+
+## Method Details
+
+### add_role
+
+```python
+def add_role()
+```
+
+Add a role to the user.
+
+### remove_role
+
+```python
+def remove_role()
+```
+
+Remove a role from the user.
+
+### has_role
+
+```python
+def has_role()
+```
+
+Check if user has a specific role.
+
+### deactivate
+
+```python
+def deactivate()
+```
+
+Deactivate the user account.
+
+### activate
+
+```python
+def activate()
+```
+
+Activate the user account.
+
+### to_dict
+
+```python
+def to_dict()
+```
+
+Convert user to dictionary.
+
+### __init__
+
+```python
+def __init__()
+```
+

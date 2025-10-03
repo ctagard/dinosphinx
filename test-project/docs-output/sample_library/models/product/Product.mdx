@@ -1,0 +1,100 @@
+---
+id: sample_library-models-product-Product
+title: Product
+sidebar_label: Product
+tags:
+  - class
+  - api
+  - product
+---
+
+# Product
+
+```python
+class Product(name: str, sku: str, price: ~decimal.Decimal, description: str = '', category: str = 'general', stock_quantity: int = 0, metadata: ~typing.Dict[str, ~typing.Any] = <factory>)
+```
+
+Bases:object
+
+## Inheritance
+
+```
+Product
+  └── name: str
+  └── sku: str
+  └── price: ~decimal.Decimal
+  └── description: str = ''
+  └── category: str = 'general'
+  └── stock_quantity: int = 0
+  └── metadata: ~typing.Dict[str
+  └── ~typing.Any] = <factory>
+```
+
+## Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| **add_stock(quantity)** | `Any` | Add stock to inventory. |
+| **apply_discount(percentage)** | `Any` | Apply a discount to the price. |
+| **calculate_total(quantity)** | `Any` | Calculate total price for a quantity. |
+| **is_in_stock()** | `Any` | Check if product is in stock. |
+| **remove_stock(quantity)** | `Any` | Remove stock from inventory. |
+
+## Methods
+
+| Method | Description |
+|--------|-------------|
+| [**is_in_stock**](#is_in_stock) | Check if product is in stock. |
+| [**add_stock**](#add_stock) | Add stock to inventory. |
+| [**remove_stock**](#remove_stock) | Remove stock from inventory. |
+| [**calculate_total**](#calculate_total) | Calculate total price for a quantity. |
+| [**apply_discount**](#apply_discount) | Apply a discount to the price. |
+
+## Method Details
+
+### is_in_stock
+
+```python
+def is_in_stock()
+```
+
+Check if product is in stock.
+
+### add_stock
+
+```python
+def add_stock()
+```
+
+Add stock to inventory.
+
+### remove_stock
+
+```python
+def remove_stock()
+```
+
+Remove stock from inventory.
+
+### calculate_total
+
+```python
+def calculate_total()
+```
+
+Calculate total price for a quantity.
+
+### apply_discount
+
+```python
+def apply_discount()
+```
+
+Apply a discount to the price.
+
+### __init__
+
+```python
+def __init__()
+```
+

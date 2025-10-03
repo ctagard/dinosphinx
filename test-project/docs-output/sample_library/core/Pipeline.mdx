@@ -1,0 +1,105 @@
+---
+id: sample_library-core-Pipeline
+title: Pipeline
+sidebar_label: Pipeline
+tags:
+  - class
+  - api
+  - core
+---
+
+# Pipeline
+
+```python
+class Pipeline(name: str, stages: List[PipelineStage] | None = None)
+```
+
+Bases:object
+
+## Inheritance
+
+```
+Pipeline
+  └── name: str
+  └── stages: List[PipelineStage] | None = None
+```
+
+## Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| **is_running** | `Any` | Check if pipeline is currently running. |
+| **add_stage(stage)** | `Any` | Add a stage to the pipeline. |
+| **clear_cache()** | `Any` | Clear the results cache. |
+| **execute(data)** | `Any` | Execute the pipeline on data. |
+| **execute_async(data)** | `Any` | Execute the pipeline asynchronously. |
+| **get_stage_names()** | `Any` | Get names of all stages. |
+| **remove_stage(name)** | `Any` | Remove a stage by name. |
+
+## Methods
+
+| Method | Description |
+|--------|-------------|
+| [**add_stage**](#add_stage) | Add a stage to the pipeline. |
+| [**remove_stage**](#remove_stage) | Remove a stage by name. |
+| [**execute**](#execute) | Execute the pipeline on data. |
+| [**execute_async**](#execute_async) | Execute the pipeline asynchronously. |
+| [**get_stage_names**](#get_stage_names) | Get names of all stages. |
+| [**clear_cache**](#clear_cache) | Clear the results cache. |
+
+## Method Details
+
+### __init__
+
+```python
+def __init__()
+```
+
+### add_stage
+
+```python
+def add_stage()
+```
+
+Add a stage to the pipeline.
+
+### remove_stage
+
+```python
+def remove_stage()
+```
+
+Remove a stage by name.
+
+### execute
+
+```python
+def execute()
+```
+
+Execute the pipeline on data.
+
+### execute_async
+
+```python
+def execute_async()
+```
+
+Execute the pipeline asynchronously.
+
+### get_stage_names
+
+```python
+def get_stage_names()
+```
+
+Get names of all stages.
+
+### clear_cache
+
+```python
+def clear_cache()
+```
+
+Clear the results cache.
+

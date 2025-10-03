@@ -1,0 +1,55 @@
+---
+id: sample_library-models-order-OrderItem
+title: OrderItem
+sidebar_label: OrderItem
+tags:
+  - class
+  - api
+  - order
+---
+
+# OrderItem
+
+```python
+class OrderItem(product: Product, quantity: int, price_at_purchase: Decimal)
+```
+
+Bases:object
+
+## Inheritance
+
+```
+OrderItem
+  └── product: Product
+  └── quantity: int
+  └── price_at_purchase: Decimal
+```
+
+## Attributes
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| **get_total()** | `Any` | Calculate total for this order item. |
+
+## Methods
+
+| Method | Description |
+|--------|-------------|
+| [**get_total**](#get_total) | Calculate total for this order item. |
+
+## Method Details
+
+### get_total
+
+```python
+def get_total()
+```
+
+Calculate total for this order item.
+
+### __init__
+
+```python
+def __init__()
+```
+

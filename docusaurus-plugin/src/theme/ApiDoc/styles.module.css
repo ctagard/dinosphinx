@@ -1,0 +1,146 @@
+.apiContainer {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+}
+
+.apiMain {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.apiContent {
+  margin-top: 2rem;
+}
+
+.apiContent h2 {
+  margin-top: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.apiContent h3 {
+  margin-top: 1.5rem;
+}
+
+.apiContent pre {
+  background-color: var(--ifm-pre-background);
+  border-radius: var(--ifm-pre-border-radius);
+  padding: var(--ifm-pre-padding);
+  overflow-x: auto;
+}
+
+.apiContent code {
+  background-color: var(--ifm-code-background);
+  border-radius: var(--ifm-code-border-radius);
+  padding: var(--ifm-code-padding-vertical) var(--ifm-code-padding-horizontal);
+  font-size: var(--ifm-code-font-size);
+}
+
+/* Parameter and return value styles */
+.parameter {
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+}
+
+.parameterName {
+  font-weight: bold;
+  color: var(--ifm-color-primary);
+}
+
+.parameterType {
+  color: var(--ifm-color-secondary);
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.parameterDescription {
+  margin-left: 1rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+/* Class and function signature styles */
+.signature {
+  background: var(--ifm-pre-background);
+  border-left: 4px solid var(--ifm-color-primary);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: var(--ifm-pre-border-radius);
+}
+
+.decorator {
+  color: var(--ifm-color-warning);
+  font-style: italic;
+}
+
+/* Inheritance diagram styles */
+.inheritanceDiagram {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.inheritanceItem {
+  padding-left: 1rem;
+  position: relative;
+}
+
+.inheritanceItem::before {
+  content: '└';
+  position: absolute;
+  left: 0;
+  color: var(--ifm-color-emphasis-500);
+}
+
+/* Method and attribute badges */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  margin: 0 0.25rem;
+  border-radius: var(--ifm-global-radius);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badgeStatic {
+  background: var(--ifm-color-info-contrast-background);
+  color: var(--ifm-color-info-contrast-foreground);
+}
+
+.badgeClassMethod {
+  background: var(--ifm-color-success-contrast-background);
+  color: var(--ifm-color-success-contrast-foreground);
+}
+
+.badgeProperty {
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+}
+
+.badgeAbstract {
+  background: var(--ifm-color-danger-contrast-background);
+  color: var(--ifm-color-danger-contrast-foreground);
+}
+
+.badgeAsync {
+  background: var(--ifm-color-primary-contrast-background);
+  color: var(--ifm-color-primary-contrast-foreground);
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] .apiContent pre {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+[data-theme='dark'] .signature {
+  background: var(--ifm-color-emphasis-100);
+}
+
+[data-theme='dark'] .inheritanceDiagram {
+  background: var(--ifm-color-emphasis-100);
+  border-color: var(--ifm-color-emphasis-400);
+}

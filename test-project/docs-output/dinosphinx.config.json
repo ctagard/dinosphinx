@@ -1,0 +1,10 @@
+{
+  "api_path": "test-project/docs-output",
+  "theme": {},
+  "features": {
+    "search": true,
+    "copy_code": true,
+    "dark_mode": true,
+    "expandable_sections": true
+  }
+}

@@ -1,0 +1,9 @@
+---
+title: Sample Library
+sidebar_label: sample_library
+---
+
+import ModulePage from '@site/src/components/PyClass';
+import apiData from '@site/static/api-data/api.json';
+
+<ModulePage bundle={{pages: [apiData.pages.find(p => p.title === 'sample_library')]}} />

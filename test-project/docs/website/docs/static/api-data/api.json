@@ -1,0 +1,1376 @@
+{
+  "pages": [
+    {
+      "title": "sample_library.core",
+      "items": [
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.DataProcessor",
+          "signature": "DataProcessor(name:str, config:Dict[str,Any]|None=None)",
+          "docstring": "Bases:ABC",
+          "members": [
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.DataProcessor.__init__",
+              "signature": "__init__(name:str, config:Dict[str,Any]|None=None)"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.DataProcessor.process",
+              "signature": "process(data:Any)",
+              "docstring": "Process a single data item."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.DataProcessor.transform",
+              "signature": "transform(data_list:List[Any])",
+              "docstring": "Transform a list of data items."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.DataProcessor.add_validator",
+              "signature": "add_validator(validator:Callable[[Any],bool])",
+              "docstring": "Add a validation function to the processor."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.DataProcessor.validate",
+              "signature": "validate(data:Any)",
+              "docstring": "Validate data using all registered validators."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.DataProcessor.reset",
+              "signature": "reset()",
+              "docstring": "Reset the processor state."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.DataProcessor.get_stats",
+              "signature": "get_stats()",
+              "docstring": "Get processor statistics."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.Pipeline",
+          "signature": "Pipeline(name:str, stages:List[PipelineStage]|None=None)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.Pipeline.__init__",
+              "signature": "__init__(name:str, stages:List[PipelineStage]|None=None)"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.Pipeline.add_stage",
+              "signature": "add_stage(stage:PipelineStage)",
+              "docstring": "Add a stage to the pipeline."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.Pipeline.remove_stage",
+              "signature": "remove_stage(name:str)",
+              "docstring": "Remove a stage by name."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.Pipeline.execute",
+              "signature": "execute(data:Any)",
+              "docstring": "Execute the pipeline on data."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.Pipeline.execute_async",
+              "signature": "execute_async(data:Any)",
+              "docstring": "Execute the pipeline asynchronously."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.Pipeline.get_stage_names",
+              "signature": "get_stage_names()",
+              "docstring": "Get names of all stages."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.Pipeline.clear_cache",
+              "signature": "clear_cache()",
+              "docstring": "Clear the results cache."
+            },
+            {
+              "kind": "property",
+              "qualname": "sample_library.core.Pipeline.is_running",
+              "signature": "is_running",
+              "docstring": "Check if pipeline is currently running."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.PipelineStage",
+          "signature": "PipelineStage(name:str, processor:Callable[[Any],Any], enabled:bool=True, retry_count:int=0)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.PipelineStage.name",
+              "signature": "name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.PipelineStage.processor",
+              "signature": "processor"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.PipelineStage.enabled",
+              "signature": "enabled"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.PipelineStage.retry_count",
+              "signature": "retry_count"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.PipelineStage.__init__",
+              "signature": "__init__(name:str, processor:Callable[[Any],Any], enabled:bool=True, retry_count:int=0)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.pipeline.PipelineStatus",
+          "signature": "PipelineStatus(value)",
+          "docstring": "Bases:Enum",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.pipeline.PipelineStatus.PENDING",
+              "signature": "PENDING"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.pipeline.PipelineStatus.RUNNING",
+              "signature": "RUNNING"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.pipeline.PipelineStatus.COMPLETED",
+              "signature": "COMPLETED"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.pipeline.PipelineStatus.FAILED",
+              "signature": "FAILED"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.pipeline.PipelineStage",
+          "signature": "PipelineStage(name:str, processor:Callable[[Any],Any], enabled:bool=True, retry_count:int=0)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.pipeline.PipelineStage.name",
+              "signature": "name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.pipeline.PipelineStage.processor",
+              "signature": "processor"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.pipeline.PipelineStage.enabled",
+              "signature": "enabled"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.core.pipeline.PipelineStage.retry_count",
+              "signature": "retry_count"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.pipeline.PipelineStage.__init__",
+              "signature": "__init__(name:str, processor:Callable[[Any],Any], enabled:bool=True, retry_count:int=0)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.pipeline.Pipeline",
+          "signature": "Pipeline(name:str, stages:List[PipelineStage]|None=None)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.pipeline.Pipeline.__init__",
+              "signature": "__init__(name:str, stages:List[PipelineStage]|None=None)"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.pipeline.Pipeline.add_stage",
+              "signature": "add_stage(stage:PipelineStage)",
+              "docstring": "Add a stage to the pipeline."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.pipeline.Pipeline.remove_stage",
+              "signature": "remove_stage(name:str)",
+              "docstring": "Remove a stage by name."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.pipeline.Pipeline.execute",
+              "signature": "execute(data:Any)",
+              "docstring": "Execute the pipeline on data."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.pipeline.Pipeline.execute_async",
+              "signature": "execute_async(data:Any)",
+              "docstring": "Execute the pipeline asynchronously."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.pipeline.Pipeline.get_stage_names",
+              "signature": "get_stage_names()",
+              "docstring": "Get names of all stages."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.pipeline.Pipeline.clear_cache",
+              "signature": "clear_cache()",
+              "docstring": "Clear the results cache."
+            },
+            {
+              "kind": "property",
+              "qualname": "sample_library.core.pipeline.Pipeline.is_running",
+              "signature": "is_running",
+              "docstring": "Check if pipeline is currently running."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.processor.DataProcessor",
+          "signature": "DataProcessor(name:str, config:Dict[str,Any]|None=None)",
+          "docstring": "Bases:ABC",
+          "members": [
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.DataProcessor.__init__",
+              "signature": "__init__(name:str, config:Dict[str,Any]|None=None)"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.DataProcessor.process",
+              "signature": "process(data:Any)",
+              "docstring": "Process a single data item."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.DataProcessor.transform",
+              "signature": "transform(data_list:List[Any])",
+              "docstring": "Transform a list of data items."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.DataProcessor.add_validator",
+              "signature": "add_validator(validator:Callable[[Any],bool])",
+              "docstring": "Add a validation function to the processor."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.DataProcessor.validate",
+              "signature": "validate(data:Any)",
+              "docstring": "Validate data using all registered validators."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.DataProcessor.reset",
+              "signature": "reset()",
+              "docstring": "Reset the processor state."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.DataProcessor.get_stats",
+              "signature": "get_stats()",
+              "docstring": "Get processor statistics."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.processor.TextProcessor",
+          "signature": "TextProcessor(name:str='text_processor', config:Dict[str,Any]|None=None)",
+          "docstring": "Bases:DataProcessor",
+          "members": [
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.TextProcessor.__init__",
+              "signature": "__init__(name:str='text_processor', config:Dict[str,Any]|None=None)"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.TextProcessor.process",
+              "signature": "process(data:str)",
+              "docstring": "Process text data."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.core.processor.NumericProcessor",
+          "signature": "NumericProcessor(name:str, config:Dict[str,Any]|None=None)",
+          "docstring": "Bases:DataProcessor",
+          "members": [
+            {
+              "kind": "method",
+              "qualname": "sample_library.core.processor.NumericProcessor.process",
+              "signature": "process(data:float)",
+              "docstring": "Process numeric data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "sample_library",
+      "items": [
+        {
+          "kind": "class",
+          "qualname": "sample_library.DataProcessor",
+          "signature": "DataProcessor(name:str, config:Dict[str,Any]|None=None)",
+          "docstring": "Bases:ABC",
+          "members": [
+            {
+              "kind": "method",
+              "qualname": "sample_library.DataProcessor.__init__",
+              "signature": "__init__(name:str, config:Dict[str,Any]|None=None)"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.DataProcessor.process",
+              "signature": "process(data:Any)",
+              "docstring": "Process a single data item."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.DataProcessor.transform",
+              "signature": "transform(data_list:List[Any])",
+              "docstring": "Transform a list of data items."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.DataProcessor.add_validator",
+              "signature": "add_validator(validator:Callable[[Any],bool])",
+              "docstring": "Add a validation function to the processor."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.DataProcessor.validate",
+              "signature": "validate(data:Any)",
+              "docstring": "Validate data using all registered validators."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.DataProcessor.reset",
+              "signature": "reset()",
+              "docstring": "Reset the processor state."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.DataProcessor.get_stats",
+              "signature": "get_stats()",
+              "docstring": "Get processor statistics."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.Pipeline",
+          "signature": "Pipeline(name:str, stages:List[PipelineStage]|None=None)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "method",
+              "qualname": "sample_library.Pipeline.__init__",
+              "signature": "__init__(name:str, stages:List[PipelineStage]|None=None)"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Pipeline.add_stage",
+              "signature": "add_stage(stage:PipelineStage)",
+              "docstring": "Add a stage to the pipeline."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Pipeline.remove_stage",
+              "signature": "remove_stage(name:str)",
+              "docstring": "Remove a stage by name."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Pipeline.execute",
+              "signature": "execute(data:Any)",
+              "docstring": "Execute the pipeline on data."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Pipeline.execute_async",
+              "signature": "execute_async(data:Any)",
+              "docstring": "Execute the pipeline asynchronously."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Pipeline.get_stage_names",
+              "signature": "get_stage_names()",
+              "docstring": "Get names of all stages."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Pipeline.clear_cache",
+              "signature": "clear_cache()",
+              "docstring": "Clear the results cache."
+            },
+            {
+              "kind": "property",
+              "qualname": "sample_library.Pipeline.is_running",
+              "signature": "is_running",
+              "docstring": "Check if pipeline is currently running."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.User",
+          "signature": "User(username:str, email:str, first_name:str, last_name:str, id:int|None=None, created_at:~datetime.datetime=<factory>, is_active:bool=True, roles:~typing.List[str]=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.User.username",
+              "signature": "username"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.User.email",
+              "signature": "email"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.User.first_name",
+              "signature": "first_name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.User.last_name",
+              "signature": "last_name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.User.id",
+              "signature": "id"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.User.created_at",
+              "signature": "created_at"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.User.is_active",
+              "signature": "is_active"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.User.roles",
+              "signature": "roles"
+            },
+            {
+              "kind": "property",
+              "qualname": "sample_library.User.full_name",
+              "signature": "full_name",
+              "docstring": "Get the user’s full name."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.User.add_role",
+              "signature": "add_role(role:str)",
+              "docstring": "Add a role to the user."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.User.remove_role",
+              "signature": "remove_role(role:str)",
+              "docstring": "Remove a role from the user."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.User.has_role",
+              "signature": "has_role(role:str)",
+              "docstring": "Check if user has a specific role."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.User.deactivate",
+              "signature": "deactivate()",
+              "docstring": "Deactivate the user account."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.User.activate",
+              "signature": "activate()",
+              "docstring": "Activate the user account."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.User.to_dict",
+              "signature": "to_dict()",
+              "docstring": "Convert user to dictionary."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.User.__init__",
+              "signature": "__init__(username:str, email:str, first_name:str, last_name:str, id:int|None=None, created_at:~datetime.datetime=<factory>, is_active:bool=True, roles:~typing.List[str]=<factory>)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.Product",
+          "signature": "Product(name:str, sku:str, price:~decimal.Decimal, description:str='', category:str='general', stock_quantity:int=0, metadata:~typing.Dict[str, ~typing.Any]=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Product.name",
+              "signature": "name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Product.sku",
+              "signature": "sku"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Product.price",
+              "signature": "price"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Product.description",
+              "signature": "description"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Product.category",
+              "signature": "category"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Product.stock_quantity",
+              "signature": "stock_quantity"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Product.metadata",
+              "signature": "metadata"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Product.is_in_stock",
+              "signature": "is_in_stock()",
+              "docstring": "Check if product is in stock."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Product.add_stock",
+              "signature": "add_stock(quantity:int)",
+              "docstring": "Add stock to inventory."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Product.remove_stock",
+              "signature": "remove_stock(quantity:int)",
+              "docstring": "Remove stock from inventory."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Product.calculate_total",
+              "signature": "calculate_total(quantity:int)",
+              "docstring": "Calculate total price for a quantity."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Product.apply_discount",
+              "signature": "apply_discount(percentage:float)",
+              "docstring": "Apply a discount to the price."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Product.__init__",
+              "signature": "__init__(name:str, sku:str, price:~decimal.Decimal, description:str='', category:str='general', stock_quantity:int=0, metadata:~typing.Dict[str, ~typing.Any]=<factory>)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.Order",
+          "signature": "Order(user:~sample_library.models.user.User, order_number:str, items:~typing.List[~sample_library.models.order.OrderItem]=<factory>, status:~sample_library.models.order.OrderStatus=OrderStatus.PENDING, created_at:~datetime.datetime=<factory>, updated_at:~datetime.datetime=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Order.user",
+              "signature": "user"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Order.order_number",
+              "signature": "order_number"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Order.items",
+              "signature": "items"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Order.status",
+              "signature": "status"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Order.created_at",
+              "signature": "created_at"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.Order.updated_at",
+              "signature": "updated_at"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Order.add_item",
+              "signature": "add_item(product:Product, quantity:int)",
+              "docstring": "Add an item to the order."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Order.remove_item",
+              "signature": "remove_item(sku:str)",
+              "docstring": "Remove an item from the order by SKU."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Order.get_total",
+              "signature": "get_total()",
+              "docstring": "Calculate total order amount."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Order.get_item_count",
+              "signature": "get_item_count()",
+              "docstring": "Get total number of items."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Order.update_status",
+              "signature": "update_status(status:OrderStatus)",
+              "docstring": "Update order status."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Order.cancel",
+              "signature": "cancel()",
+              "docstring": "Cancel the order."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Order.to_dict",
+              "signature": "to_dict()",
+              "docstring": "Convert order to dictionary."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.Order.__init__",
+              "signature": "__init__(user:~sample_library.models.user.User, order_number:str, items:~typing.List[~sample_library.models.order.OrderItem]=<factory>, status:~sample_library.models.order.OrderStatus=OrderStatus.PENDING, created_at:~datetime.datetime=<factory>, updated_at:~datetime.datetime=<factory>)"
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.validate_email",
+          "signature": "validate_email(email:str)",
+          "docstring": "Validate an email address."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.format_currency",
+          "signature": "format_currency(amount:Decimal, currency:str='USD', locale:str='en_US')",
+          "docstring": "Format a decimal amount as currency."
+        }
+      ]
+    },
+    {
+      "title": "sample_library.models",
+      "items": [
+        {
+          "kind": "class",
+          "qualname": "sample_library.models.User",
+          "signature": "User(username:str, email:str, first_name:str, last_name:str, id:int|None=None, created_at:~datetime.datetime=<factory>, is_active:bool=True, roles:~typing.List[str]=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.User.username",
+              "signature": "username"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.User.email",
+              "signature": "email"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.User.first_name",
+              "signature": "first_name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.User.last_name",
+              "signature": "last_name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.User.id",
+              "signature": "id"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.User.created_at",
+              "signature": "created_at"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.User.is_active",
+              "signature": "is_active"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.User.roles",
+              "signature": "roles"
+            },
+            {
+              "kind": "property",
+              "qualname": "sample_library.models.User.full_name",
+              "signature": "full_name",
+              "docstring": "Get the user’s full name."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.User.add_role",
+              "signature": "add_role(role:str)",
+              "docstring": "Add a role to the user."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.User.remove_role",
+              "signature": "remove_role(role:str)",
+              "docstring": "Remove a role from the user."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.User.has_role",
+              "signature": "has_role(role:str)",
+              "docstring": "Check if user has a specific role."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.User.deactivate",
+              "signature": "deactivate()",
+              "docstring": "Deactivate the user account."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.User.activate",
+              "signature": "activate()",
+              "docstring": "Activate the user account."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.User.to_dict",
+              "signature": "to_dict()",
+              "docstring": "Convert user to dictionary."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.User.__init__",
+              "signature": "__init__(username:str, email:str, first_name:str, last_name:str, id:int|None=None, created_at:~datetime.datetime=<factory>, is_active:bool=True, roles:~typing.List[str]=<factory>)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.models.Product",
+          "signature": "Product(name:str, sku:str, price:~decimal.Decimal, description:str='', category:str='general', stock_quantity:int=0, metadata:~typing.Dict[str, ~typing.Any]=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Product.name",
+              "signature": "name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Product.sku",
+              "signature": "sku"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Product.price",
+              "signature": "price"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Product.description",
+              "signature": "description"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Product.category",
+              "signature": "category"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Product.stock_quantity",
+              "signature": "stock_quantity"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Product.metadata",
+              "signature": "metadata"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Product.is_in_stock",
+              "signature": "is_in_stock()",
+              "docstring": "Check if product is in stock."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Product.add_stock",
+              "signature": "add_stock(quantity:int)",
+              "docstring": "Add stock to inventory."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Product.remove_stock",
+              "signature": "remove_stock(quantity:int)",
+              "docstring": "Remove stock from inventory."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Product.calculate_total",
+              "signature": "calculate_total(quantity:int)",
+              "docstring": "Calculate total price for a quantity."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Product.apply_discount",
+              "signature": "apply_discount(percentage:float)",
+              "docstring": "Apply a discount to the price."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Product.__init__",
+              "signature": "__init__(name:str, sku:str, price:~decimal.Decimal, description:str='', category:str='general', stock_quantity:int=0, metadata:~typing.Dict[str, ~typing.Any]=<factory>)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.models.Order",
+          "signature": "Order(user:~sample_library.models.user.User, order_number:str, items:~typing.List[~sample_library.models.order.OrderItem]=<factory>, status:~sample_library.models.order.OrderStatus=OrderStatus.PENDING, created_at:~datetime.datetime=<factory>, updated_at:~datetime.datetime=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Order.user",
+              "signature": "user"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Order.order_number",
+              "signature": "order_number"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Order.items",
+              "signature": "items"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Order.status",
+              "signature": "status"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Order.created_at",
+              "signature": "created_at"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.Order.updated_at",
+              "signature": "updated_at"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Order.add_item",
+              "signature": "add_item(product:Product, quantity:int)",
+              "docstring": "Add an item to the order."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Order.remove_item",
+              "signature": "remove_item(sku:str)",
+              "docstring": "Remove an item from the order by SKU."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Order.get_total",
+              "signature": "get_total()",
+              "docstring": "Calculate total order amount."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Order.get_item_count",
+              "signature": "get_item_count()",
+              "docstring": "Get total number of items."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Order.update_status",
+              "signature": "update_status(status:OrderStatus)",
+              "docstring": "Update order status."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Order.cancel",
+              "signature": "cancel()",
+              "docstring": "Cancel the order."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Order.to_dict",
+              "signature": "to_dict()",
+              "docstring": "Convert order to dictionary."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.Order.__init__",
+              "signature": "__init__(user:~sample_library.models.user.User, order_number:str, items:~typing.List[~sample_library.models.order.OrderItem]=<factory>, status:~sample_library.models.order.OrderStatus=OrderStatus.PENDING, created_at:~datetime.datetime=<factory>, updated_at:~datetime.datetime=<factory>)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.models.order.OrderStatus",
+          "signature": "OrderStatus(value)",
+          "docstring": "Bases:Enum",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.OrderStatus.PENDING",
+              "signature": "PENDING"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.OrderStatus.PROCESSING",
+              "signature": "PROCESSING"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.OrderStatus.SHIPPED",
+              "signature": "SHIPPED"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.OrderStatus.DELIVERED",
+              "signature": "DELIVERED"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.OrderStatus.CANCELLED",
+              "signature": "CANCELLED"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.models.order.OrderItem",
+          "signature": "OrderItem(product:Product, quantity:int, price_at_purchase:Decimal)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.OrderItem.product",
+              "signature": "product"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.OrderItem.quantity",
+              "signature": "quantity"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.OrderItem.price_at_purchase",
+              "signature": "price_at_purchase"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.OrderItem.get_total",
+              "signature": "get_total()",
+              "docstring": "Calculate total for this order item."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.OrderItem.__init__",
+              "signature": "__init__(product:Product, quantity:int, price_at_purchase:Decimal)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.models.order.Order",
+          "signature": "Order(user:~sample_library.models.user.User, order_number:str, items:~typing.List[~sample_library.models.order.OrderItem]=<factory>, status:~sample_library.models.order.OrderStatus=OrderStatus.PENDING, created_at:~datetime.datetime=<factory>, updated_at:~datetime.datetime=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.Order.user",
+              "signature": "user"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.Order.order_number",
+              "signature": "order_number"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.Order.items",
+              "signature": "items"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.Order.status",
+              "signature": "status"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.Order.created_at",
+              "signature": "created_at"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.order.Order.updated_at",
+              "signature": "updated_at"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.Order.add_item",
+              "signature": "add_item(product:Product, quantity:int)",
+              "docstring": "Add an item to the order."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.Order.remove_item",
+              "signature": "remove_item(sku:str)",
+              "docstring": "Remove an item from the order by SKU."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.Order.get_total",
+              "signature": "get_total()",
+              "docstring": "Calculate total order amount."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.Order.get_item_count",
+              "signature": "get_item_count()",
+              "docstring": "Get total number of items."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.Order.update_status",
+              "signature": "update_status(status:OrderStatus)",
+              "docstring": "Update order status."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.Order.cancel",
+              "signature": "cancel()",
+              "docstring": "Cancel the order."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.Order.to_dict",
+              "signature": "to_dict()",
+              "docstring": "Convert order to dictionary."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.order.Order.__init__",
+              "signature": "__init__(user:~sample_library.models.user.User, order_number:str, items:~typing.List[~sample_library.models.order.OrderItem]=<factory>, status:~sample_library.models.order.OrderStatus=OrderStatus.PENDING, created_at:~datetime.datetime=<factory>, updated_at:~datetime.datetime=<factory>)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.models.product.Product",
+          "signature": "Product(name:str, sku:str, price:~decimal.Decimal, description:str='', category:str='general', stock_quantity:int=0, metadata:~typing.Dict[str, ~typing.Any]=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.product.Product.name",
+              "signature": "name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.product.Product.sku",
+              "signature": "sku"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.product.Product.price",
+              "signature": "price"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.product.Product.description",
+              "signature": "description"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.product.Product.category",
+              "signature": "category"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.product.Product.stock_quantity",
+              "signature": "stock_quantity"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.product.Product.metadata",
+              "signature": "metadata"
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.product.Product.is_in_stock",
+              "signature": "is_in_stock()",
+              "docstring": "Check if product is in stock."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.product.Product.add_stock",
+              "signature": "add_stock(quantity:int)",
+              "docstring": "Add stock to inventory."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.product.Product.remove_stock",
+              "signature": "remove_stock(quantity:int)",
+              "docstring": "Remove stock from inventory."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.product.Product.calculate_total",
+              "signature": "calculate_total(quantity:int)",
+              "docstring": "Calculate total price for a quantity."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.product.Product.apply_discount",
+              "signature": "apply_discount(percentage:float)",
+              "docstring": "Apply a discount to the price."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.product.Product.__init__",
+              "signature": "__init__(name:str, sku:str, price:~decimal.Decimal, description:str='', category:str='general', stock_quantity:int=0, metadata:~typing.Dict[str, ~typing.Any]=<factory>)"
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "qualname": "sample_library.models.user.User",
+          "signature": "User(username:str, email:str, first_name:str, last_name:str, id:int|None=None, created_at:~datetime.datetime=<factory>, is_active:bool=True, roles:~typing.List[str]=<factory>)",
+          "docstring": "Bases:object",
+          "members": [
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.user.User.username",
+              "signature": "username"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.user.User.email",
+              "signature": "email"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.user.User.first_name",
+              "signature": "first_name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.user.User.last_name",
+              "signature": "last_name"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.user.User.id",
+              "signature": "id"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.user.User.created_at",
+              "signature": "created_at"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.user.User.is_active",
+              "signature": "is_active"
+            },
+            {
+              "kind": "attribute",
+              "qualname": "sample_library.models.user.User.roles",
+              "signature": "roles"
+            },
+            {
+              "kind": "property",
+              "qualname": "sample_library.models.user.User.full_name",
+              "signature": "full_name",
+              "docstring": "Get the user’s full name."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.user.User.add_role",
+              "signature": "add_role(role:str)",
+              "docstring": "Add a role to the user."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.user.User.remove_role",
+              "signature": "remove_role(role:str)",
+              "docstring": "Remove a role from the user."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.user.User.has_role",
+              "signature": "has_role(role:str)",
+              "docstring": "Check if user has a specific role."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.user.User.deactivate",
+              "signature": "deactivate()",
+              "docstring": "Deactivate the user account."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.user.User.activate",
+              "signature": "activate()",
+              "docstring": "Activate the user account."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.user.User.to_dict",
+              "signature": "to_dict()",
+              "docstring": "Convert user to dictionary."
+            },
+            {
+              "kind": "method",
+              "qualname": "sample_library.models.user.User.__init__",
+              "signature": "__init__(username:str, email:str, first_name:str, last_name:str, id:int|None=None, created_at:~datetime.datetime=<factory>, is_active:bool=True, roles:~typing.List[str]=<factory>)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "sample_library.utils",
+      "items": [
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.validate_email",
+          "signature": "validate_email(email:str)",
+          "docstring": "Validate an email address."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.validate_phone",
+          "signature": "validate_phone(phone:str, country_code:str|None=None)",
+          "docstring": "Validate a phone number."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.format_currency",
+          "signature": "format_currency(amount:Decimal, currency:str='USD', locale:str='en_US')",
+          "docstring": "Format a decimal amount as currency."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.format_date",
+          "signature": "format_date(date:datetime, format_string:str|None=None, include_time:bool=False)",
+          "docstring": "Format a datetime object."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.formatters.format_currency",
+          "signature": "format_currency(amount:Decimal, currency:str='USD', locale:str='en_US')",
+          "docstring": "Format a decimal amount as currency."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.formatters.format_date",
+          "signature": "format_date(date:datetime, format_string:str|None=None, include_time:bool=False)",
+          "docstring": "Format a datetime object."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.formatters.format_file_size",
+          "signature": "format_file_size(size_bytes:int)",
+          "docstring": "Format file size in human-readable format."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.validators.validate_email",
+          "signature": "validate_email(email:str)",
+          "docstring": "Validate an email address."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.validators.validate_phone",
+          "signature": "validate_phone(phone:str, country_code:str|None=None)",
+          "docstring": "Validate a phone number."
+        },
+        {
+          "kind": "function",
+          "qualname": "sample_library.utils.validators.validate_password_strength",
+          "signature": "validate_password_strength(password:str, min_length:int=8)",
+          "docstring": "Validate password strength."
+        }
+      ]
+    }
+  ]
+}
